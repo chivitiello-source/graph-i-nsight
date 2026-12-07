@@ -1,12 +1,11 @@
 <!DOCTYPE html>
 <html lang="it"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>La Matematica delle Reti e dei Contatti</title>
+<title>graph-i-nsight</title>
 <style>
-:root{--bg:#f6f8fb;--c:#fff;--t:#1d2733;--p:#1f3a5f;--a:#2a9d8f;--o:#e9a23b;--b:#dde3ea}
-@media(prefers-color-scheme:dark){:root{--bg:#10161d;--c:#18212b;--t:#e6ebf0;--p:#8fb4e3;--a:#4cc3b3;--o:#f0b45a;--b:#2a3644}}
+:root{--bg:#1f2226;--c:#2a2e33;--t:#e6e8ea;--p:#a9c1dc;--a:#52b6a8;--o:#e3a84f;--b:#3b4047;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;font:16px/1.6 system-ui,sans-serif;background:var(--bg);color:var(--t)}
+body{margin:0;font:16px/1.65 system-ui,sans-serif;background:var(--bg);color:var(--t)}
 header{padding:20px 16px 4px;max-width:760px;margin:auto}
 h1{margin:0;font-size:1.5rem;color:var(--p)}
 header p{margin:4px 0 0;opacity:.8}
@@ -14,298 +13,34 @@ nav{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;position:sticky;top:0
 nav button,.nx button{flex:none;border:1px solid var(--b);background:var(--c);color:var(--t);padding:8px 14px;border-radius:20px;font:inherit;font-size:.9rem}
 nav button.on{background:var(--a);color:#fff;border-color:var(--a)}
 main{padding:0 16px 40px;max-width:760px;margin:auto}
-section{display:none}section.on{display:block}
-h2{color:var(--p)}h3{color:var(--a);margin-top:1.4em}
-.box{background:var(--c);border-left:5px solid var(--o);padding:4px 14px;border-radius:8px;margin:14px 0}
+section{display:none;background:var(--c);border:1px solid var(--b);border-radius:14px;padding:4px 16px 16px;margin-top:14px}
+section.on{display:block}
+h2{color:var(--p);border-bottom:2px solid var(--a);padding-bottom:6px}
+h3{color:var(--a);margin-top:1.4em}
+.box{background:#33373d;border-left:5px solid var(--o);padding:4px 14px;border-radius:8px;margin:14px 0}
 .box.g{border-color:var(--a)}
 table{border-collapse:collapse;display:block;overflow-x:auto;font-size:.9rem;margin:10px 0}
 th,td{border:1px solid var(--b);padding:6px 8px;text-align:left}
-th{background:var(--p);color:var(--bg)}
-pre{background:#0f1720;color:#e6edf3;padding:12px;border-radius:8px;overflow-x:auto;font-size:.82rem}
-details{background:var(--c);border:1px solid var(--b);border-radius:8px;padding:8px 12px;margin:10px 0}
+th{background:#3a4048;color:var(--p)}
+pre{background:#16181b;border:1px solid var(--b);color:#e6edf3;padding:12px;border-radius:8px;overflow-x:auto;font-size:.82rem}
+details{background:#33373d;border:1px solid var(--b);border-radius:8px;padding:8px 12px;margin:10px 0}
 summary{font-weight:600}
 .nx{display:flex;justify-content:space-between;margin-top:28px}
 </style></head><body>
-<header><h1>La Matematica delle Reti e dei Contatti</h1>
-<p>Guida alla teoria dei grafi, dalla geometria dei collegamenti ai social network</p></header>
+<header><h1>graph-i-nsight</h1>
+<p>La matematica delle reti e dei contatti: guida alla teoria dei grafi</p></header>
 <nav></nav>
-<main>
-
-<section id="grafi" data-n="Grafi">
-<h2>1. Cos’è un grafo?</h2>
-<h3>Una nuova idea di geometria</h3>
-<p>La geometria che conosci si occupa di misure: lunghezze, angoli, aree. La teoria dei grafi si pone un’altra domanda: <b>chi è collegato con chi?</b> Non importa se una strada è lunga o corta, dritta o curva: importa solo che colleghi due città. Questa geometria, che ignora le misure e guarda solo le connessioni, si chiama <b>topologia</b>. La mappa della metropolitana è sbagliata per le distanze reali, ma è perfetta per capire dove cambiare linea: è, in pratica, un grafo.</p>
-<h3>La definizione: solo due ingredienti</h3>
-<ul><li><b>Vertici</b> (o nodi), insieme <b>V</b>: i “punti” (persone, città, computer).</li>
-<li><b>Archi</b> (o lati), insieme <b>E</b>: le “linee” che uniscono due vertici (amicizie, strade, cavi).</li></ul>
-<p>Si scrive <b>G = (V, E)</b>. Esempio: V = {A, B, C} ed E = {AB, BC} è un grafo con 3 vertici e 2 archi. A è unito a B e B è unito a C, ma A e C <b>non</b> si toccano direttamente: per andare da A a C si passa da B.</p>
-<div class="box"><b>Il disegno non è il grafo</b><p>Se cancelli il disegno e tieni solo l’elenco “chi è collegato con chi”, hai ancora tutto il grafo. Lo stesso grafo si può disegnare in infiniti modi: contano solo le connessioni, non la lunghezza delle linee.</p></div>
-<table><tr><th>Situazione</th><th>Vertici</th><th>Archi</th></tr>
-<tr><td>Facebook</td><td>persone</td><td>amicizie</td></tr>
-<tr><td>Instagram</td><td>account</td><td>“segue”</td></tr>
-<tr><td>Mappa stradale</td><td>incroci o città</td><td>strade</td></tr>
-<tr><td>Internet</td><td>computer, router</td><td>cavi, collegamenti</td></tr>
-<tr><td>Metropolitana</td><td>stazioni</td><td>tratte</td></tr>
-<tr><td>Diffusione di un virus</td><td>persone</td><td>contatti fisici</td></tr></table>
-<h3>I tre tipi di grafo</h3>
-<ul><li><b>Non orientato</b>: la relazione è reciproca. Se Anna è amica di Bruno, Bruno è amico di Anna (Facebook, strada a doppio senso).</li>
-<li><b>Orientato</b> (digrafo): gli archi hanno una freccia. Su Instagram posso seguire un cantante senza che lui segua me.</li>
-<li><b>Pesato</b>: ogni arco ha un numero, il peso (km, minuti, costo). Google Maps cerca il percorso con la somma dei pesi minima.</li></ul>
-<p>Le tre idee si combinano: una mappa stradale è orientata (sensi unici) e pesata (tempi).</p>
-<h3>Il vocabolario essenziale</h3>
-<p>Esempio di riferimento: il quadrato con archi AB, AC, BD, CD.</p>
-<table><tr><th>Termine</th><th>Significato</th><th>Nel quadrato</th></tr>
-<tr><td>Grado</td><td>numero di archi che toccano il vertice (quanti amici ha)</td><td>A tocca AB e AC: grado 2</td></tr>
-<tr><td>Grado uscente / entrante</td><td>nei digrafi: frecce che partono (quanti seguo) / che arrivano (follower)</td><td>—</td></tr>
-<tr><td>Cammino</td><td>sequenza di archi consecutivi; lunghezza = numero di archi</td><td>A→B→D: lunghezza 2</td></tr>
-<tr><td>Ciclo</td><td>cammino che torna al punto di partenza</td><td>A→B→D→C→A: lunghezza 4</td></tr>
-<tr><td>Connesso</td><td>da ogni vertice si arriva a ogni altro</td><td>il quadrato lo è</td></tr>
-<tr><td>Componente connessa</td><td>un “pezzo” separato di un grafo non connesso</td><td>—</td></tr>
-<tr><td>Vertici adiacenti</td><td>uniti direttamente da un arco</td><td>A e B sì, A e D no</td></tr>
-<tr><td>Distanza</td><td>lunghezza del cammino più corto</td><td>A–D: distanza 2</td></tr>
-<tr><td>Grafo semplice</td><td>senza cappi (arco da un vertice a sé stesso) né archi doppi</td><td>—</td></tr></table>
-</section>
-
-<section id="eulero" data-n="Eulero">
-<h2>2. Eulero e i ponti di Königsberg (1736)</h2>
-<p>Nella città di Königsberg (oggi Kaliningrad) il fiume Pregel formava un’isola e divideva la città in quattro zone di terra, collegate da <b>7 ponti</b>. Gli abitanti si chiedevano: è possibile una passeggiata che attraversi ogni ponte esattamente una volta? Nessuno ci riusciva, ma nessuno sapeva spiegare perché. Dire “non ci riesco” è diverso da dire “è impossibile”: per la seconda serve una dimostrazione.</p>
-<h3>L’idea geniale: l’astrazione</h3>
-<p>Leonhard Euler (Eulero) si chiese quali informazioni servissero davvero. La forma delle isole, la lunghezza dei ponti, il colore delle case sono irrilevanti. Servono solo le zone di terra (vertici) e i ponti (archi). Nacque così la teoria dei grafi.</p>
-<p>Il grafo di Königsberg è un <b>multigrafo</b>: due coppie di ponti sono archi paralleli. A = isola, B = riva nord, C = riva sud, D = zona est.</p>
-<table><tr><th>Zona</th><th>Ponti che la toccano</th><th>Grado</th></tr>
-<tr><td>A (isola)</td><td>2 (con B) + 2 (con C) + 1 (con D)</td><td>5</td></tr>
-<tr><td>B (nord)</td><td>2 (con A) + 1 (con D)</td><td>3</td></tr>
-<tr><td>C (sud)</td><td>2 (con A) + 1 (con D)</td><td>3</td></tr>
-<tr><td>D (est)</td><td>1 (con A) + 1 (con B) + 1 (con C)</td><td>3</td></tr></table>
-<p>7 ponti = 7 archi; somma dei gradi: 5+3+3+3 = 14 = 2×7.</p>
-<h3>Il ragionamento di Eulero, passo per passo</h3>
-<p>Immagina di attraversare ogni ponte una sola volta e guarda cosa succede in una zona X.</p>
-<table><tr><th>Caso</th><th>Cosa accade in X</th><th>Grado di X</th></tr>
-<tr><td>X intermedia (né partenza né arrivo)</td><td>ogni visita usa due ponti: uno per entrare, uno per uscire</td><td><b>pari</b></td></tr>
-<tr><td>X è la partenza (arrivo altrove)</td><td>la prima mossa è un’uscita senza entrata; il resto va a coppie</td><td><b>dispari</b></td></tr>
-<tr><td>X è l’arrivo (partenza altrove)</td><td>l’ultima mossa è un’entrata senza uscita</td><td><b>dispari</b></td></tr>
-<tr><td>Partenza = arrivo</td><td>uscita iniziale ed entrata finale si compensano</td><td><b>pari</b> (tutti)</td></tr></table>
-<p>Quindi un percorso ha <b>0 vertici dispari</b> (se si chiude) oppure <b>esattamente 2</b> (partenza e arrivo). A Königsberg i gradi sono 5, 3, 3, 3: <b>quattro</b> vertici dispari. La passeggiata è impossibile, e non per mancanza di fantasia: è la struttura della città a vietarla.</p>
-<div class="box g"><b>Teorema di Eulero</b><p>Sia G un grafo <b>connesso</b>. Esiste un <b>circuito euleriano</b> (torna al punto di partenza e usa ogni arco una volta) <b>se e solo se</b> tutti i vertici hanno grado pari. Esiste un <b>cammino euleriano</b> (parte e arriva in punti diversi) <b>se e solo se</b> i vertici dispari sono esattamente due.</p>
-<p><i>Necessaria</i>: l’abbiamo dimostrata col ragionamento entrata/uscita. <i>Sufficiente</i>: se i gradi sono così, il percorso esiste davvero (si dimostra costruendolo). Serve la connessione: se il grafo fosse in due pezzi, nessun percorso potrebbe usarli tutti.</p></div>
-<h3>Il lemma delle strette di mano</h3>
-<p><b>La somma dei gradi di tutti i vertici è uguale al doppio del numero degli archi.</b> Ogni arco ha due estremità, quindi viene contato due volte, una per ciascun vertice. A Königsberg: 5+3+3+3 = 14 = 2×7 ✓.</p>
-<p><b>Conseguenza:</b> la somma dei gradi è pari. Ogni numero dispari “inverte” la parità della somma, quindi per ottenere un totale pari servono un numero pari di addendi dispari: i vertici di grado dispari sono sempre in numero pari. Non esiste una festa in cui un numero dispari di persone abbia stretto un numero dispari di mani.</p>
-<h3>Un esempio da provare</h3>
-<p>Quadrato con le due diagonali: 4 vertici, 6 archi, tutti di grado 3, quindi 4 vertici dispari e nessun percorso. Tolta la diagonale 2–4, i vertici 2 e 4 passano a grado 2: restano 2 vertici dispari (1 e 3). Un cammino: <b>1→2→3→4→1→3</b>, che usa i 5 archi una volta sola.</p>
-<div class="box"><b>Curiosità storica</b><p>Nel 1944-45 due ponti furono distrutti dai bombardamenti e altri due demoliti per costruire un’autostrada. Oggi ne restano cinque: due zone hanno grado 2 e due grado 3, quindi il percorso di Eulero è <b>diventato possibile</b>, a patto di partire da un’isola e finire sull’altra.</p></div>
-</section>
-
-<section id="matrice" data-n="Matrice">
-<h2>3. La matrice di adiacenza: dal disegno ai numeri</h2>
-<p>Un computer non “vede” un disegno: legge tabelle di numeri. La <b>matrice di adiacenza M</b> di un grafo con <i>n</i> vertici ha <i>n</i> righe e <i>n</i> colonne. Ogni cella <b>M[i][j]</b> risponde a: “c’è un arco dal vertice <i>i</i> al vertice <i>j</i>?” <b>1</b> = sì, <b>0</b> = no.</p>
-<p>Esempio: il grafo con 4 vertici e 3 archi (AB, AC, BD).</p>
-<table><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>grado</th></tr>
-<tr><th>A</th><td>0</td><td>1</td><td>1</td><td>0</td><td>2</td></tr>
-<tr><th>B</th><td>1</td><td>0</td><td>0</td><td>1</td><td>2</td></tr>
-<tr><th>C</th><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
-<tr><th>D</th><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr></table>
-<h3>Come si costruisce e si legge</h3>
-<p>Scrivi i nomi dei vertici sulle righe e sulle colonne, nello stesso ordine. Per ogni coppia chiediti “sono collegati?” e scrivi 1 o 0. Per leggerla, cerca la riga del primo vertice e la colonna del secondo: riga A, colonna B = 1, quindi A e B sono collegati; riga C, colonna D = 0, quindi non lo sono.</p>
-<h3>Tre cose da notare</h3>
-<ul><li><b>Diagonale di zeri</b>: nessuno è “amico di se stesso” (grafo semplice, senza cappi).</li>
-<li><b>Simmetria</b> nei grafi non orientati: M[i][j] = M[j][i]. È la traduzione algebrica di “l’amicizia è reciproca”; riflettendo la tabella lungo la diagonale si ottiene la stessa tabella (utile per scovare errori).</li>
-<li><b>Somma di una riga = grado</b>: riga A: 0+1+1+0 = 2; riga C: 1. Sommando tutti i gradi: 2+2+1+1 = 6 = 2×3 archi (il lemma delle strette di mano ritrovato nella tabella).</li></ul>
-<h3>Grafi orientati e pesati</h3>
-<p><b>Orientato</b>: la matrice non è più simmetrica. Se Anna segue Bruno, M[Anna][Bruno] = 1 ma M[Bruno][Anna] può restare 0. La <b>somma della riga</b> dice quanti account segui, la <b>somma della colonna</b> quanti follower hai. <b>Pesato</b>: al posto dell’1 si scrive il peso, e 0 (o ∞) indica “nessuna strada”.</p>
-<table><tr><th>Orientato</th><th>Anna</th><th>Bruno</th><th>Chiara</th></tr>
-<tr><td>Anna</td><td>0</td><td>1</td><td>0</td></tr>
-<tr><td>Bruno</td><td>0</td><td>0</td><td>1</td></tr>
-<tr><td>Chiara</td><td>1</td><td>0</td><td>0</td></tr></table>
-<p>Anna→Bruno→Chiara→Anna: un ciclo di follow. Pesato (A–B costa 4, A–C costa 2, B–C costa 7): riga A = (0, 4, 2), riga B = (4, 0, 7), riga C = (2, 7, 0).</p>
-<div class="box g"><b>Matrice o lista di adiacenza?</b><p>La matrice ha n×n celle anche quando quasi tutte sono zeri inutili. Instagram ha miliardi di utenti, ma ognuno conosce una piccolissima parte degli altri: una matrice sarebbe quasi tutta zeri. Si usa allora una <b>lista</b>: per ogni vertice, solo l’elenco dei vicini (A: [B, C]; B: [A, D]; C: [A]; D: [B]).</p><p><b>Rete fitta → matrice; rete rada → lista.</b></p></div>
-</section>
-
-<section id="logica" data-n="Logica">
-<h2>4. Logica e matrici: 0 e 1 sono Vero e Falso</h2>
-<p>Nella matrice 0 e 1 possono essere letti come valori di verità: 1 = VERO (“sono amici”), 0 = FALSO. Così si usa la logica proposizionale per interrogare la rete.</p>
-<table><tr><th>p</th><th>q</th><th>p AND q</th><th>p OR q</th><th>NOT p</th></tr>
-<tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
-<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
-<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
-<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr></table>
-<ul><li><b>AND (∧)</b>: vero solo se entrambi sono veri → “ha entrambe le caratteristiche”.</li>
-<li><b>OR (∨)</b>: vero se almeno uno è vero → “ha almeno una delle due”.</li>
-<li><b>NOT (¬)</b>: inverte il valore.</li></ul>
-<h3>Esempio: gli amici in comune</h3>
-<p>Cinque persone con amicizie A–B, A–C, B–C, B–D, C–D, D–E. Amici in comune tra B e C? Una persona X lo è se (B è amico di X) AND (C è amico di X). Si confrontano le righe di B e C colonna per colonna:</p>
-<table><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr>
-<tr><td>riga B</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
-<tr><td>riga C</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
-<tr><td><b>B AND C</b></td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr></table>
-<p>Le colonne B e C valgono 0 perché nessuno è amico di se stesso. Gli 1 sono in A e D: <b>A e D sono gli amici in comune</b>.</p>
-<h3>Un passo avanti: moltiplicare la matrice</h3>
-<p>Moltiplicando M per se stessa (M × M = M²) la cella [i][j] conta i <b>cammini di lunghezza 2</b> da i a j, cioè le vie “passando per un amico di mezzo”. Per calcolare una cella: riga i della prima matrice, colonna j della seconda, si moltiplicano a coppie e si somma.</p>
-<p>Grafo AB, AC, BD, da A a D: riga A = (0,1,1,0), colonna D = (0,1,0,0) → (0·0)+(1·1)+(1·0)+(0·0) = 1. Un’unica strada, A→B→D. Ogni prodotto vale 1 solo se “A è amico di K e K è amico di D” (un AND), e la somma conta quanti intermedi K esistono.</p>
-<div class="box g"><b>Idea chiave</b><p>Con M ottieni gli amici, con M² gli amici di amici, con M³ i cammini di lunghezza 3, e così via. È l’idea dei suggerimenti “Persone che potresti conoscere”: molti amici in comune rendono probabile che vi conosciate.</p></div>
-<details><summary>Quiz svolto: perché la diagonale di M² contiene i gradi?</summary>
-<p>La cella [A][A] conta i cammini di lunghezza 2 che partono da A e tornano ad A: hanno la forma A→K→A, “vado da un amico e torno indietro”. Ce n’è uno per ogni amico di A, quindi il valore è il grado di A. Verifica: riga A · colonna A = (0·0)+(1·1)+(1·1)+(0·0) = 2 ✓.</p></details>
-</section>
-
-<section id="python" data-n="Python">
-<h2>5. Dalla matrice al codice: Python</h2>
-<p>Una matrice è una lista di liste: ogni riga è una lista di numeri. L’elemento in riga i e colonna j è <code>M[i][j]</code>. In Python si conta da 0: con 4 persone le righe vanno da 0 a 3.</p>
-<pre>M = [[0, 1, 1, 0],   # riga 0: Anna
-     [1, 0, 0, 1],   # riga 1: Bruno
-     [1, 0, 0, 0],   # riga 2: Chiara
-     [0, 1, 0, 0]]   # riga 3: Davide
-nomi = ["Anna", "Bruno", "Chiara", "Davide"]
-
-def amici(i, j):        # 1) due persone sono amiche?
-    return M[i][j] == 1
-
-def grado(i):           # 2) grado = somma della riga
-    return sum(M[i])
-
-def in_comune(i, j):    # 3) amici in comune = AND colonna per colonna
-    return [nomi[k] for k in range(len(M))
-            if M[i][k] == 1 and M[j][k] == 1]
-
-print(amici(2, 1))      # False: Chiara e Bruno non sono amici
-print(grado(0))         # 2: Anna ha 2 amici
-print(in_comune(0, 3))  # ['Bruno']</pre>
-<ul><li><b>amici</b>: guarda la cella M[i][j]. L’operatore <code>==</code> chiede “è uguale a?” e dà True/False; non confonderlo con <code>=</code>, che assegna un valore.</li>
-<li><b>grado</b>: M[i] è l’intera riga e <code>sum</code> somma i suoi numeri.</li>
-<li><b>in_comune</b>: per ogni k (una possibile terza persona) la condizione <code>M[i][k] == 1 and M[j][k] == 1</code> è esattamente l’AND del capitolo 4; se è vera si aggiunge nomi[k] alla lista.</li>
-<li><b>Verifica a mano</b>: in_comune(0, 3) confronta le righe di Anna (0,1,1,0) e Davide (0,1,0,0): l’AND dà (0,1,0,0), cioè solo Bruno.</li></ul>
-<details><summary>Esercizio: scrivi amici_di(i)</summary>
-<p>Deve restituire i nomi degli amici di i. Soluzione:</p>
-<pre>return [nomi[k] for k in range(len(M)) if M[i][k] == 1]</pre></details>
-</section>
-
-<section id="distanze" data-n="Distanze">
-<h2>6. I sei gradi di separazione e il mondo piccolo</h2>
-<p>Nel 1967 lo psicologo Stanley Milgram fece spedire delle lettere affidandole solo a conoscenti che potessero avvicinarle a un destinatario sconosciuto: in media servirono circa <b>sei passaggi</b>. Non tutte le lettere arrivarono, quindi i risultati vanno letti con cautela, ma l’idea di un mondo “piccolo” è stata confermata da molti studi su grandi reti.</p>
-<p>Nei grafi la <b>distanza</b> è la lunghezza del cammino più corto; il <b>diametro</b> è la più grande tra tutte le distanze (in una catena A–B–C–D vale 3).</p>
-<h3>Come si calcola la distanza: visita in ampiezza (BFS)</h3>
-<ul><li><b>Livello 0</b>: tu. <b>Livello 1</b>: i tuoi amici (distanza 1). <b>Livello 2</b>: gli amici dei tuoi amici <b>non ancora incontrati</b> (distanza 2), e così via.</li>
-<li>Ci si ferma quando si trova la persona (la distanza è il numero del livello) o non ci sono più nuovi vertici (nessun cammino).</li>
-<li><b>Regola d’oro: non rivisitare</b> chi hai già incontrato, altrimenti si gira in tondo. La BFS trova il cammino più corto perché esplora tutto il livello k prima del livello k+1.</li></ul>
-<h3>Perché bastano pochi passaggi? La crescita esponenziale</h3>
-<p>Con 40 amici per persona:</p>
-<table><tr><th>Livello</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
-<tr><td>Persone raggiunte</td><td>40</td><td>1.600</td><td>64.000</td><td>2,56 mln</td><td>102 mln</td><td>4,1 mld</td></tr></table>
-<p>A ogni passo il numero si <b>moltiplica</b> per 40 invece di sommare 40. Al sesto livello si raggiungono oltre 4 miliardi di persone; al settimo si supera la popolazione mondiale (circa 8 miliardi). Il calcolo è una stima ottimistica: molti amici dei tuoi amici sono anche amici tuoi, quindi parte delle persone è contata più volte e la crescita reale è più lenta. Resta valido il messaggio: bastano pochi “salti”, perché qualche scorciatoia ti porta dall’altra parte del mondo.</p>
-</section>
-
-<section id="pandemie" data-n="Pandemie">
-<h2>7. Reti e pandemie</h2>
-<p>Un virus si diffonde seguendo gli archi di un grafo: ogni vertice contagiato può infettare i suoi vicini. I <b>super-diffusori</b> (vertici con grado altissimo) sono pericolosi: bastano pochi per raggiungere molte persone. Le misure di contenimento sono vere operazioni sul grafo.</p>
-<ul><li><b>Lockdown e distanziamento</b>: si tagliano archi, cioè si riducono i contatti.</li>
-<li><b>Isolamento e vaccinazione degli hub</b>: si rimuovono vertici importanti, spezzando la rete in <b>componenti connesse</b> che non comunicano più.</li></ul>
-<div class="box g"><b>Esempio</b><p>Due gruppi di persone sono collegati solo da un hub P. Finché P è attivo, il virus passa da un gruppo all’altro. Se P viene isolato, la rete si spezza in due componenti: il <i>focolaio</i> resta da una parte, il <i>gruppo salvo</i> dall’altra.</p></div>
-</section>
-
-<section id="dimostrazione" data-n="Dimostrazione">
-<h2>8. Il mondo piccolo: la dimostrazione matematica</h2>
-<p>Mettiamo insieme gli esperimenti sulle lettere e gli strumenti dei grafi. Obiettivo: capire che cosa si può <b>dimostrare</b> sull’idea che “tutte le persone sono collegate”, e che cosa invece resta un dato sperimentale.</p>
-<h3>8.1 Tradurre l’esperimento nel linguaggio dei grafi</h3>
-<table><tr><th>Esperimento di Milgram</th><th>Teoria dei grafi</th></tr>
-<tr><td>le persone</td><td>i vertici di G</td></tr>
-<tr><td>“si conoscono”</td><td>gli archi (grafo non orientato)</td></tr>
-<tr><td>la catena di lettere</td><td>un cammino</td></tr>
-<tr><td>il numero di passaggi</td><td>la lunghezza del cammino</td></tr>
-<tr><td>“siamo tutti collegati”</td><td>G è <b>connesso</b></td></tr>
-<tr><td>“sei gradi di separazione”</td><td>la distanza <b>media</b> (o il diametro) è circa 6</td></tr></table>
-<p>La tesi ha due parti distinte: (1) il grafo è connesso; (2) le distanze sono molto corte rispetto al numero di vertici.</p>
-<h3>8.2 Che cosa dimostra davvero una lettera arrivata?</h3>
-<div class="box g"><b>Osservazione (limite superiore)</b><p>Se una catena di lunghezza ℓ collega due persone u e v, allora d(u, v) ≤ ℓ.</p></div>
-<p><i>Dimostrazione.</i> La catena è un cammino da u a v. La distanza è la lunghezza del cammino più corto, quindi non può superare quella di un cammino qualsiasi. ∎</p>
-<p>Ognuna delle 64 catene arrivate dimostra che quella coppia ha distanza al più uguale alla lunghezza della catena (e la distanza vera può essere minore, perché le persone non scelgono il cammino più corto). Ma le altre 232 coppie non dicono nulla: la lettera può essersi fermata perché la distanza è grande o perché qualcuno non l’ha inoltrata. Un esempio dimostra che qualcosa esiste; per dire che vale per tutte le coppie servono teoremi o dati sull’intera rete.</p>
-<h3>8.3 Teorema 1 – Limite inferiore: quanti passaggi servono almeno</h3>
-<div class="box g"><b>Teorema (limite di Moore)</b><p>In un grafo in cui ogni vertice ha al più d vicini, i vertici a distanza esattamente k da un vertice u sono al più d·(d−1)<sup>k−1</sup>. Quindi, se il grafo ha N vertici e diametro k:</p>
-<p>N ≤ 1 + d + d(d−1) + d(d−1)<sup>2</sup> + … + d(d−1)<sup>k−1</sup>.</p></div>
-<p><i>Dimostrazione.</i> Livello 1: al più d vertici. Ogni vertice del livello j ha al più d vicini, ma uno è quello da cui siamo arrivati, quindi ne porta al più d−1 di nuovi nel livello j+1. Moltiplicando livello per livello si ottiene la formula, e sommando i livelli (più u stesso) il totale. ∎</p>
-<p><b>Applicazione.</b> N = 8·10<sup>9</sup> persone, d = 40 contatti a testa:</p>
-<table><tr><th>Passaggi k</th><th>Persone raggiungibili al massimo</th><th>Bastano per tutti?</th></tr>
-<tr><td>5</td><td>circa 9,5·10<sup>7</sup></td><td>no</td></tr>
-<tr><td>6</td><td>circa 3,7·10<sup>9</sup></td><td>no (meno della metà)</td></tr>
-<tr><td>7</td><td>circa 1,4·10<sup>11</sup></td><td>sì, in teoria</td></tr></table>
-<p>Anche nella rete migliore possibile, con 40 contatti a testa il diametro non può essere inferiore a 7. Il “sei” non è dunque un limite per ogni coppia: riguarda la distanza <b>media</b>, e nel mondo reale i contatti sono più numerosi e disuguali (ci sono gli hub).</p>
-<h3>8.4 Teorema 2 – Limite superiore: se la rete si espande, le distanze sono logaritmiche</h3>
-<p>Dire che una rete <b>si espande</b> (con parametro ε &gt; 0) significa che ogni gruppo S di al più N/2 persone ha almeno ε·|S| conoscenti fuori dal gruppo: chi sta dentro porta sempre nuove persone.</p>
-<div class="box g"><b>Teorema (reti che si espandono)</b><p>Se il grafo ha N vertici e si espande con parametro ε, allora la distanza tra due vertici qualsiasi è al più 2r, dove r = ⌊log<sub>1+ε</sub>(N/2)⌋ + 1.</p></div>
-<p><i>Dimostrazione.</i> Sia B<sub>t</sub>(u) l’insieme dei vertici a distanza ≤ t da u (la “palla” di raggio t).</p>
-<ul><li><b>Passo 1 – crescita.</b> Finché |B<sub>t</sub>| ≤ N/2, i vicini esterni sono almeno ε|B<sub>t</sub>|, quindi |B<sub>t+1</sub>| ≥ (1+ε)|B<sub>t</sub>|. Partendo da |B<sub>0</sub>| = 1, dopo t passi la palla ha almeno (1+ε)<sup>t</sup> vertici.</li>
-<li><b>Passo 2 – oltre la metà.</b> Per come è definito r, (1+ε)<sup>r</sup> &gt; N/2. Quindi |B<sub>r</sub>(u)| &gt; N/2 (o l’ha già superato prima, e le palle non si restringono mai). Lo stesso vale per |B<sub>r</sub>(v)| &gt; N/2.</li>
-<li><b>Passo 3 – incontro a metà strada.</b> Due insiemi che hanno entrambi più di N/2 elementi, dentro un insieme di N, devono avere un elemento in comune w (altrimenti insieme supererebbero N). Allora d(u, w) ≤ r e d(w, v) ≤ r, e quindi <b>d(u, v) ≤ 2r</b>. ∎</li></ul>
-<p><b>Applicazione.</b> N = 8·10<sup>9</sup> e ε = 39 (ogni persona porta in media 39 persone nuove, cioè 40 contatti): N/2 = 4·10<sup>9</sup>, log<sub>40</sub>(4·10<sup>9</sup>) ≈ 5,99, quindi r = 6 e la distanza è al più <b>12</b>. Con un’espansione molto più debole, ε = 10, si ha r = 10 e distanza al più 20. Il numero cresce col <b>logaritmo</b> di N: se il mondo avesse mille volte più persone, servirebbero solo pochi passaggi in più.</p>
-<h3>8.5 Reti casuali: connessione e distanza media</h3>
-<p>Un modello semplice: ognuno degli N vertici è collegato a ciascun altro con probabilità p, in modo che il numero medio di contatti sia c = N·p (reti di Erdős–Rényi). Si dimostrano due fatti:</p>
-<ul><li><b>Connessione.</b> Il numero atteso di persone senza alcun contatto è circa N·e<sup>−c</sup>, perché ognuno resta isolato con probabilità circa e<sup>−c</sup>. Questo numero tende a zero quando c supera ln N (soglia di Erdős–Rényi, 1959: oltre questa soglia la rete è connessa con alta probabilità). Per N = 8·10<sup>9</sup> si ha ln N ≈ 22,8: bastano circa 23 contatti a testa. Con c = 40 gli isolati attesi sono 8·10<sup>9</sup>·e<sup>−40</sup> ≈ 3·10<sup>−8</sup>, cioè nessuno.</li>
-<li><b>Distanza tipica.</b> Il numero di persone a distanza k cresce circa come c<sup>k</sup> finché non si esaurisce la popolazione. Imponendo c<sup>k</sup> ≈ N si ottiene <b>k ≈ ln N / ln c</b>. Per N = 8·10<sup>9</sup> e c = 40: k ≈ 22,8 / 3,69 ≈ 6,2: è il nostro “circa sei”.</li></ul>
-<p><b>Verifica con il computer.</b> Reti casuali con c = 40, distanza media misurata con la BFS:</p>
-<table><tr><th>Persone N</th><th>Nella componente connessa</th><th>Distanza media misurata</th><th>Formula ln N / ln 40</th><th>Distanza massima</th></tr>
-<tr><td>1.000</td><td>100%</td><td>2,16</td><td>1,87</td><td>3</td></tr>
-<tr><td>10.000</td><td>100%</td><td>2,85</td><td>2,50</td><td>4</td></tr>
-<tr><td>100.000</td><td>100%</td><td>3,51</td><td>3,12</td><td>4</td></tr></table>
-<p>La formula è un’approssimazione per N grande: le misure sono più alte di circa 0,35 passaggi, ma il comportamento è quello previsto: ogni volta che le persone <b>decuplicano</b> la distanza cresce di circa 0,65 passaggi (la formula prevede ln 10 / ln 40 ≈ 0,62). In una rete di 721 milioni di utenti e circa 130 amici di media (stima di Facebook del 2010) la formula dà ln(7,21·10<sup>8</sup>) / ln 130 ≈ 4,2, vicino al valore misurato di 4,74 nel 2011.</p>
-<h3>8.6 La rete reale non è casuale: i ponti del mondo piccolo</h3>
-<p>Le amicizie reali sono molto <b>raggruppate</b> (<i>clustering</i>): i tuoi amici si conoscono tra loro. Una rete molto raggruppata ha distanze lunghe, perché gli amici “si ripetono”. Watts e Strogatz (1998) hanno mostrato che bastano pochissime <b>scorciatoie</b> (archi “ponte” verso gruppi lontani) per rendere piccolo il mondo senza distruggere il raggruppamento.</p>
-<p>Simulazione: 1.000 persone su un anello, ognuna collegata alle 10 più vicine, e ogni arco spostato a caso con probabilità p. Con p ≈ 3,5% la distanza media passa da 50,5 a 5,7 (−89%), mentre il raggruppamento resta all’89% del valore iniziale.</p>
-<p>È la stessa idea del capitolo 7 al contrario: là togliere un ponte <b>spezza</b> la rete; qui aggiungerne pochi la <b>accorcia</b> moltissimo.</p>
-<h3>8.7 Che cosa è dimostrato e che cosa no</h3>
-<table><tr><th>Tipo</th><th>Affermazione</th><th>Stato</th></tr>
-<tr><td>Teorema</td><td>Con d contatti a testa servono almeno k passaggi (limite di Moore)</td><td>dimostrato</td></tr>
-<tr><td>Teorema</td><td>Se la rete si espande (ε), ogni distanza è al più 2·log<sub>1+ε</sub>(N/2) + 2</td><td>dimostrato</td></tr>
-<tr><td>Teorema</td><td>In una rete casuale con c &gt; ln N tutti sono connessi e la distanza tipica è ln N / ln c</td><td>dimostrato (qui in forma intuitiva)</td></tr>
-<tr><td>Dati</td><td>Milgram: 64 catene su 296, media circa 5,2; email (2003): 384 catene; Facebook: 4,74 (2011) e 3,57 (2016)</td><td>misure sperimentali</td></tr>
-<tr><td>Ipotesi</td><td>La rete umana reale soddisfa davvero queste ipotesi per <i>ogni</i> coppia di persone</td><td>non dimostrabile: dipende dai dati</td></tr></table>
-<div class="box"><b>La formula giusta per la maturità</b><p>Non si può dimostrare che <i>ogni</i> coppia di persone sia a sei passaggi. Si può dimostrare che una rete che si espande, o con abbastanza contatti casuali, è connessa ed ha distanze <b>logaritmiche</b> in N; gli esperimenti e i dati su Facebook mostrano che la rete reale si comporta così. Il “sei” è una distanza <b>media</b>, non un limite.</p></div>
-</section>
-
-<section id="esercizi" data-n="Esercizi">
-<h2>9. Esercizi svolti</h2>
-<p>Prova a risolverli da solo, poi tocca la domanda per vedere la soluzione.</p>
-<details><summary>1. Un grafo ha 5 vertici con gradi 2, 2, 3, 3, 2. Quanti archi ha?</summary><p>Somma dei gradi: 2+2+3+3+2 = 12. Per il lemma delle strette di mano gli archi sono 12 ÷ 2 = <b>6</b>.</p></details>
-<details><summary>2. Esiste un grafo con 5 vertici e gradi 1, 2, 2, 3, 3?</summary><p>Somma: 1+2+2+3+3 = 11, dispari, ma deve essere il doppio degli archi. <b>No.</b> (Equivalente: i vertici dispari sarebbero 3, e devono essere in numero pari.)</p></details>
-<details><summary>3. Matrice del grafo orientato A→B, B→C, C→A, C→B</summary><p>Riga = da dove parte la freccia. Riga A: (0,1,0); riga B: (0,0,1); riga C: (1,1,0).</p></details>
-<details><summary>4. Nel grafo del capitolo 4, quanti amici in comune hanno A e D?</summary><p>Riga A = (0,1,1,0,0), riga D = (0,1,1,0,1). AND colonna per colonna: (0,1,1,0,0). Due: <b>B e C</b>.</p></details>
-<details><summary>5. Con 10 contatti a testa, quanti passaggi servono almeno per raggiungere 1.000.000 di persone?</summary><p>Serve 1 + 10·(9<sup>k</sup> − 1)/8 ≥ 10<sup>6</sup>. Per k = 6 si ottiene 664.301 (non basta); per k = 7 si ottiene 5.978.711. Servono almeno <b>7 passaggi</b>.</p></details>
-<details><summary>6. Una rete di 10<sup>6</sup> persone si espande con ε = 9. Quanto vale al più la distanza?</summary><p>N/2 = 5·10<sup>5</sup>; log<sub>10</sub>(5·10<sup>5</sup>) ≈ 5,7, quindi r = 6 e la distanza è al più 2r = <b>12</b>.</p></details>
-<h3>Glossario rapido</h3>
-<table><tr><th>Termine</th><th>Significato</th></tr>
-<tr><td>Grafo</td><td>G = (V, E): vertici e archi</td></tr>
-<tr><td>Grado</td><td>archi che toccano un vertice</td></tr>
-<tr><td>Cammino / ciclo</td><td>sequenza di archi / cammino che si chiude</td></tr>
-<tr><td>Connesso</td><td>ogni vertice raggiunge ogni altro</td></tr>
-<tr><td>Componente connessa</td><td>pezzo separato di un grafo</td></tr>
-<tr><td>Distanza / diametro</td><td>cammino più corto / massima distanza</td></tr>
-<tr><td>Circuito / cammino euleriano</td><td>percorso chiuso / aperto che usa ogni arco una volta</td></tr>
-<tr><td>Matrice di adiacenza</td><td>tabella n×n: 1 se c’è l’arco</td></tr>
-<tr><td>Lista di adiacenza</td><td>per ogni vertice, l’elenco dei vicini</td></tr>
-<tr><td>BFS</td><td>visita a livelli, trova le distanze</td></tr>
-<tr><td>Hub</td><td>vertice di grado molto alto</td></tr>
-<tr><td>Clustering</td><td>tendenza degli amici di una persona a conoscersi tra loro</td></tr>
-<tr><td>Espansione</td><td>ogni gruppo di vertici ha molti vicini esterni</td></tr></table>
-</section>
-
-</main>
+<main></main>
 <script>
-const S=[...document.querySelectorAll('section')],nav=document.querySelector('nav');
-function go(i){
-  S.forEach((s,k)=>{s.classList.toggle('on',k===i);nav.children[k].classList.toggle('on',k===i)});
-  nav.children[i].scrollIntoView({inline:'center',block:'nearest'});
-  window.scrollTo(0,0);
-  history.replaceState(null,'','#'+S[i].id);
+(async()=>{
+try{
+const P=['a','b','c','d','e','f'];
+const T=await Promise.all(P.map(p=>fetch('parte-'+p+'.html?v=3').then(r=>{if(!r.ok)throw p;return r.text()})));
+document.querySelector('main').innerHTML=T.join('');
+for(const f of ['nav.js','disegni.js','home.js']){
+  await new Promise(r=>{const s=document.createElement('script');s.src=f+'?v=3';s.onload=s.onerror=r;document.body.append(s)});
 }
-S.forEach((s,i)=>{
-  const b=document.createElement('button');
-  b.textContent=s.dataset.n;b.onclick=()=>go(i);nav.append(b);
-  const d=document.createElement('div');d.className='nx';
-  const p=document.createElement('button');p.textContent='← Indietro';p.onclick=()=>go(i-1);
-  const n=document.createElement('button');n.textContent='Avanti →';n.onclick=()=>go(i+1);
-  d.append(i?p:document.createElement('span'));
-  if(i<S.length-1)d.append(n);
-  s.append(d);
-});
-go(Math.max(0,S.findIndex(s=>'#'+s.id===location.hash)));
+}catch(e){document.querySelector('main').textContent='Errore: manca il file parte-'+e+'.html'}
+})();
 </script>
-     <script src="disegni.js"></script>
-     <script src="home.js"></script>
 </body></html>
