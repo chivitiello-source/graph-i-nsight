@@ -33,12 +33,13 @@ summary{font-weight:600}
 <main></main>
 <script>
 (async()=>{
+const V=Date.now();
 try{
 const P=['a','b','c','d','e','f'];
-const T=await Promise.all(P.map(p=>fetch('parte-'+p+'.html?v=3').then(r=>{if(!r.ok)throw p;return r.text()})));
+const T=await Promise.all(P.map(p=>fetch('parte-'+p+'.html?v='+V).then(r=>{if(!r.ok)throw p;return r.text()})));
 document.querySelector('main').innerHTML=T.join('');
 for(const f of ['nav.js','disegni.js','home.js']){
-  await new Promise(r=>{const s=document.createElement('script');s.src=f+'?v=3';s.onload=s.onerror=r;document.body.append(s)});
+  await new Promise(r=>{const s=document.createElement('script');s.src=f+'?v='+V;s.onload=s.onerror=r;document.body.append(s)});
 }
 }catch(e){document.querySelector('main').textContent='Errore: manca il file parte-'+e+'.html'}
 })();
