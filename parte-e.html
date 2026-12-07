@@ -1,0 +1,23 @@
+<h3>8.5 Reti casuali: connessione e distanza media</h3>
+<p>Un modello semplice: ognuno degli N vertici è collegato a ciascun altro con probabilità p, in modo che il numero medio di contatti sia c = N·p (reti di Erdős–Rényi). Si dimostrano due fatti:</p>
+<ul><li><b>Connessione.</b> Il numero atteso di persone senza alcun contatto è circa N·e<sup>−c</sup>, perché ognuno resta isolato con probabilità circa e<sup>−c</sup>. Questo numero tende a zero quando c supera ln N (soglia di Erdős–Rényi, 1959: oltre questa soglia la rete è connessa con alta probabilità). Per N = 8·10<sup>9</sup> si ha ln N ≈ 22,8: bastano circa 23 contatti a testa. Con c = 40 gli isolati attesi sono 8·10<sup>9</sup>·e<sup>−40</sup> ≈ 3·10<sup>−8</sup>, cioè nessuno.</li>
+<li><b>Distanza tipica.</b> Il numero di persone a distanza k cresce circa come c<sup>k</sup> finché non si esaurisce la popolazione. Imponendo c<sup>k</sup> ≈ N si ottiene <b>k ≈ ln N / ln c</b>. Per N = 8·10<sup>9</sup> e c = 40: k ≈ 22,8 / 3,69 ≈ 6,2: è il nostro “circa sei”.</li></ul>
+<p><b>Verifica con il computer.</b> Reti casuali con c = 40, distanza media misurata con la BFS:</p>
+<table><tr><th>Persone N</th><th>Nella componente connessa</th><th>Distanza media misurata</th><th>Formula ln N / ln 40</th><th>Distanza massima</th></tr>
+<tr><td>1.000</td><td>100%</td><td>2,16</td><td>1,87</td><td>3</td></tr>
+<tr><td>10.000</td><td>100%</td><td>2,85</td><td>2,50</td><td>4</td></tr>
+<tr><td>100.000</td><td>100%</td><td>3,51</td><td>3,12</td><td>4</td></tr></table>
+<p>La formula è un’approssimazione per N grande: le misure sono più alte di circa 0,35 passaggi, ma il comportamento è quello previsto: ogni volta che le persone <b>decuplicano</b> la distanza cresce di circa 0,65 passaggi (la formula prevede ln 10 / ln 40 ≈ 0,62). In una rete di 721 milioni di utenti e circa 130 amici di media (stima di Facebook del 2010) la formula dà ln(7,21·10<sup>8</sup>) / ln 130 ≈ 4,2, vicino al valore misurato di 4,74 nel 2011.</p>
+<h3>8.6 La rete reale non è casuale: i ponti del mondo piccolo</h3>
+<p>Le amicizie reali sono molto <b>raggruppate</b> (<i>clustering</i>): i tuoi amici si conoscono tra loro. Una rete molto raggruppata ha distanze lunghe, perché gli amici “si ripetono”. Watts e Strogatz (1998) hanno mostrato che bastano pochissime <b>scorciatoie</b> (archi “ponte” verso gruppi lontani) per rendere piccolo il mondo senza distruggere il raggruppamento.</p>
+<p>Simulazione: 1.000 persone su un anello, ognuna collegata alle 10 più vicine, e ogni arco spostato a caso con probabilità p. Con p ≈ 3,5% la distanza media passa da 50,5 a 5,7 (−89%), mentre il raggruppamento resta all’89% del valore iniziale.</p>
+<p>È la stessa idea del capitolo 7 al contrario: là togliere un ponte <b>spezza</b> la rete; qui aggiungerne pochi la <b>accorcia</b> moltissimo.</p>
+<h3>8.7 Che cosa è dimostrato e che cosa no</h3>
+<table><tr><th>Tipo</th><th>Affermazione</th><th>Stato</th></tr>
+<tr><td>Teorema</td><td>Con d contatti a testa servono almeno k passaggi (limite di Moore)</td><td>dimostrato</td></tr>
+<tr><td>Teorema</td><td>Se la rete si espande (ε), ogni distanza è al più 2·log<sub>1+ε</sub>(N/2) + 2</td><td>dimostrato</td></tr>
+<tr><td>Teorema</td><td>In una rete casuale con c &gt; ln N tutti sono connessi e la distanza tipica è ln N / ln c</td><td>dimostrato (qui in forma intuitiva)</td></tr>
+<tr><td>Dati</td><td>Milgram: 64 catene su 296, media circa 5,2; email (2003): 384 catene; Facebook: 4,74 (2011) e 3,57 (2016)</td><td>misure sperimentali</td></tr>
+<tr><td>Ipotesi</td><td>La rete umana reale soddisfa davvero queste ipotesi per <i>ogni</i> coppia di persone</td><td>non dimostrabile: dipende dai dati</td></tr></table>
+<div class="box"><b>La formula giusta per la maturità</b><p>Non si può dimostrare che <i>ogni</i> coppia di persone sia a sei passaggi. Si può dimostrare che una rete che si espande, o con abbastanza contatti casuali, è connessa ed ha distanze <b>logaritmiche</b> in N; gli esperimenti e i dati su Facebook mostrano che la rete reale si comporta così. Il “sei” è una distanza <b>media</b>, non un limite.</p></div>
+</section>
