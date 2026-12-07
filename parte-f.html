@@ -1,0 +1,25 @@
+<section id="esercizi" data-n="Esercizi">
+<h2>9. Esercizi svolti</h2>
+<p>Prova a risolverli da solo, poi tocca la domanda per vedere la soluzione.</p>
+<details><summary>1. Un grafo ha 5 vertici con gradi 2, 2, 3, 3, 2. Quanti archi ha?</summary><p>Somma dei gradi: 2+2+3+3+2 = 12. Per il lemma delle strette di mano gli archi sono 12 ÷ 2 = <b>6</b>.</p></details>
+<details><summary>2. Esiste un grafo con 5 vertici e gradi 1, 2, 2, 3, 3?</summary><p>Somma: 1+2+2+3+3 = 11, dispari, ma deve essere il doppio degli archi. <b>No.</b> (Equivalente: i vertici dispari sarebbero 3, e devono essere in numero pari.)</p></details>
+<details><summary>3. Matrice del grafo orientato A→B, B→C, C→A, C→B</summary><p>Riga = da dove parte la freccia. Riga A: (0,1,0); riga B: (0,0,1); riga C: (1,1,0).</p></details>
+<details><summary>4. Nel grafo del capitolo 4, quanti amici in comune hanno A e D?</summary><p>Riga A = (0,1,1,0,0), riga D = (0,1,1,0,1). AND colonna per colonna: (0,1,1,0,0). Due: <b>B e C</b>.</p></details>
+<details><summary>5. Con 10 contatti a testa, quanti passaggi servono almeno per raggiungere 1.000.000 di persone?</summary><p>Serve 1 + 10·(9<sup>k</sup> − 1)/8 ≥ 10<sup>6</sup>. Per k = 6 si ottiene 664.301 (non basta); per k = 7 si ottiene 5.978.711. Servono almeno <b>7 passaggi</b>.</p></details>
+<details><summary>6. Una rete di 10<sup>6</sup> persone si espande con ε = 9. Quanto vale al più la distanza?</summary><p>N/2 = 5·10<sup>5</sup>; log<sub>10</sub>(5·10<sup>5</sup>) ≈ 5,7, quindi r = 6 e la distanza è al più 2r = <b>12</b>.</p></details>
+<h3>Glossario rapido</h3>
+<table><tr><th>Termine</th><th>Significato</th></tr>
+<tr><td>Grafo</td><td>G = (V, E): vertici e archi</td></tr>
+<tr><td>Grado</td><td>archi che toccano un vertice</td></tr>
+<tr><td>Cammino / ciclo</td><td>sequenza di archi / cammino che si chiude</td></tr>
+<tr><td>Connesso</td><td>ogni vertice raggiunge ogni altro</td></tr>
+<tr><td>Componente connessa</td><td>pezzo separato di un grafo</td></tr>
+<tr><td>Distanza / diametro</td><td>cammino più corto / massima distanza</td></tr>
+<tr><td>Circuito / cammino euleriano</td><td>percorso chiuso / aperto che usa ogni arco una volta</td></tr>
+<tr><td>Matrice di adiacenza</td><td>tabella n×n: 1 se c’è l’arco</td></tr>
+<tr><td>Lista di adiacenza</td><td>per ogni vertice, l’elenco dei vicini</td></tr>
+<tr><td>BFS</td><td>visita a livelli, trova le distanze</td></tr>
+<tr><td>Hub</td><td>vertice di grado molto alto</td></tr>
+<tr><td>Clustering</td><td>tendenza degli amici di una persona a conoscersi tra loro</td></tr>
+<tr><td>Espansione</td><td>ogni gruppo di vertici ha molti vicini esterni</td></tr></table>
+</section>
