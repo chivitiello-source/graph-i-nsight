@@ -1,18 +1,10 @@
 (function(){
 const st=document.createElement('style');
 st.textContent=`
-:root{--bg:#1f2226;--c:#2a2e33;--t:#e6e8ea;--p:#a9c1dc;--a:#52b6a8;--o:#e3a84f;--b:#3b4047;color-scheme:dark}
-body{background:var(--bg);color:var(--t)}
 header,nav{display:none!important}
 #bar{position:sticky;top:0;z-index:9;display:flex;align-items:center;gap:12px;padding:10px 16px;background:rgba(31,34,38,.93);backdrop-filter:blur(8px);border-bottom:1px solid var(--b)}
 #bar button{flex:none;border:1px solid var(--b);background:var(--c);color:var(--t);padding:7px 14px;border-radius:20px;font:inherit;font-size:.9rem}
 #bar span{font-weight:600;color:var(--p);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-section{background:var(--c);border:1px solid var(--b);border-radius:14px;padding:4px 16px 16px;margin-top:14px}
-h2{border-bottom:2px solid var(--a);padding-bottom:6px}
-.box,details{background:#33373d;border-color:var(--b)}
-th{background:#3a4048;color:var(--p)}
-td,th{border-color:var(--b)}
-pre{background:#16181b;border:1px solid var(--b)}
 #home{display:none}#home.on{display:block}
 .hero h1{font-size:2rem;color:var(--p);margin:26px 0 4px}
 .hero p{opacity:.8;margin:0 0 18px}
@@ -37,7 +29,7 @@ dimostrazione:'Che cosa si può dimostrare sul mondo piccolo.',
 esercizi:'Esercizi svolti e glossario.'};
 
 const home=document.createElement('div');home.id='home';
-home.innerHTML='<div class="grid"><p class="q">seriamente hai tempo da sprecare per questo?</p></div>
+home.innerHTML='<div class="hero"><h1>graph-i-nsight</h1><p>La matematica delle reti e dei contatti: dai ponti di Königsberg ai social network.</p></div><div class="grid"><p class="q">seriamente hai tempo da sprecare per questo?</p></div>';
 document.querySelector('main').prepend(home);
 
 const bar=document.createElement('div');bar.id='bar';
