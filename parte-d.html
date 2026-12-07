@@ -1,0 +1,34 @@
+<section id="dimostrazione" data-n="Dimostrazione">
+<h2>8. Il mondo piccolo: la dimostrazione matematica</h2>
+<p>Mettiamo insieme gli esperimenti sulle lettere e gli strumenti dei grafi. Obiettivo: capire che cosa si può <b>dimostrare</b> sull’idea che “tutte le persone sono collegate”, e che cosa invece resta un dato sperimentale.</p>
+<h3>8.1 Tradurre l’esperimento nel linguaggio dei grafi</h3>
+<table><tr><th>Esperimento di Milgram</th><th>Teoria dei grafi</th></tr>
+<tr><td>le persone</td><td>i vertici di G</td></tr>
+<tr><td>“si conoscono”</td><td>gli archi (grafo non orientato)</td></tr>
+<tr><td>la catena di lettere</td><td>un cammino</td></tr>
+<tr><td>il numero di passaggi</td><td>la lunghezza del cammino</td></tr>
+<tr><td>“siamo tutti collegati”</td><td>G è <b>connesso</b></td></tr>
+<tr><td>“sei gradi di separazione”</td><td>la distanza <b>media</b> (o il diametro) è circa 6</td></tr></table>
+<p>La tesi ha due parti distinte: (1) il grafo è connesso; (2) le distanze sono molto corte rispetto al numero di vertici.</p>
+<h3>8.2 Che cosa dimostra davvero una lettera arrivata?</h3>
+<div class="box g"><b>Osservazione (limite superiore)</b><p>Se una catena di lunghezza ℓ collega due persone u e v, allora d(u, v) ≤ ℓ.</p></div>
+<p><i>Dimostrazione.</i> La catena è un cammino da u a v. La distanza è la lunghezza del cammino più corto, quindi non può superare quella di un cammino qualsiasi. ∎</p>
+<p>Ognuna delle 64 catene arrivate dimostra che quella coppia ha distanza al più uguale alla lunghezza della catena (e la distanza vera può essere minore, perché le persone non scelgono il cammino più corto). Ma le altre 232 coppie non dicono nulla: la lettera può essersi fermata perché la distanza è grande o perché qualcuno non l’ha inoltrata. Un esempio dimostra che qualcosa esiste; per dire che vale per tutte le coppie servono teoremi o dati sull’intera rete.</p>
+<h3>8.3 Teorema 1 – Limite inferiore: quanti passaggi servono almeno</h3>
+<div class="box g"><b>Teorema (limite di Moore)</b><p>In un grafo in cui ogni vertice ha al più d vicini, i vertici a distanza esattamente k da un vertice u sono al più d·(d−1)<sup>k−1</sup>. Quindi, se il grafo ha N vertici e diametro k:</p>
+<p>N ≤ 1 + d + d(d−1) + d(d−1)<sup>2</sup> + … + d(d−1)<sup>k−1</sup>.</p></div>
+<p><i>Dimostrazione.</i> Livello 1: al più d vertici. Ogni vertice del livello j ha al più d vicini, ma uno è quello da cui siamo arrivati, quindi ne porta al più d−1 di nuovi nel livello j+1. Moltiplicando livello per livello si ottiene la formula, e sommando i livelli (più u stesso) il totale. ∎</p>
+<p><b>Applicazione.</b> N = 8·10<sup>9</sup> persone, d = 40 contatti a testa:</p>
+<table><tr><th>Passaggi k</th><th>Persone raggiungibili al massimo</th><th>Bastano per tutti?</th></tr>
+<tr><td>5</td><td>circa 9,5·10<sup>7</sup></td><td>no</td></tr>
+<tr><td>6</td><td>circa 3,7·10<sup>9</sup></td><td>no (meno della metà)</td></tr>
+<tr><td>7</td><td>circa 1,4·10<sup>11</sup></td><td>sì, in teoria</td></tr></table>
+<p>Anche nella rete migliore possibile, con 40 contatti a testa il diametro non può essere inferiore a 7. Il “sei” non è dunque un limite per ogni coppia: riguarda la distanza <b>media</b>, e nel mondo reale i contatti sono più numerosi e disuguali (ci sono gli hub).</p>
+<h3>8.4 Teorema 2 – Limite superiore: se la rete si espande, le distanze sono logaritmiche</h3>
+<p>Dire che una rete <b>si espande</b> (con parametro ε &gt; 0) significa che ogni gruppo S di al più N/2 persone ha almeno ε·|S| conoscenti fuori dal gruppo: chi sta dentro porta sempre nuove persone.</p>
+<div class="box g"><b>Teorema (reti che si espandono)</b><p>Se il grafo ha N vertici e si espande con parametro ε, allora la distanza tra due vertici qualsiasi è al più 2r, dove r = ⌊log<sub>1+ε</sub>(N/2)⌋ + 1.</p></div>
+<p><i>Dimostrazione.</i> Sia B<sub>t</sub>(u) l’insieme dei vertici a distanza ≤ t da u (la “palla” di raggio t).</p>
+<ul><li><b>Passo 1 – crescita.</b> Finché |B<sub>t</sub>| ≤ N/2, i vicini esterni sono almeno ε|B<sub>t</sub>|, quindi |B<sub>t+1</sub>| ≥ (1+ε)|B<sub>t</sub>|. Partendo da |B<sub>0</sub>| = 1, dopo t passi la palla ha almeno (1+ε)<sup>t</sup> vertici.</li>
+<li><b>Passo 2 – oltre la metà.</b> Per come è definito r, (1+ε)<sup>r</sup> &gt; N/2. Quindi |B<sub>r</sub>(u)| &gt; N/2 (o l’ha già superato prima, e le palle non si restringono mai). Lo stesso vale per |B<sub>r</sub>(v)| &gt; N/2.</li>
+<li><b>Passo 3 – incontro a metà strada.</b> Due insiemi che hanno entrambi più di N/2 elementi, dentro un insieme di N, devono avere un elemento in comune w (altrimenti insieme supererebbero N). Allora d(u, w) ≤ r e d(w, v) ≤ r, e quindi <b>d(u, v) ≤ 2r</b>. ∎</li></ul>
+<p><b>Applicazione.</b> N = 8·10<sup>9</sup> e ε = 39 (ogni persona porta in media 39 persone nuove, cioè 40 contatti): N/2 = 4·10<sup>9</sup>, log<sub>40</sub>(4·10<sup>9</sup>) ≈ 5,99, quindi r = 6 e la distanza è al più <b>12</b>. Con un’espansione molto più debole, ε = 10, si ha r = 10 e distanza al più 20. Il numero cresce col <b>logaritmo</b> di N: se il mondo avesse mille volte più persone, servirebbero solo pochi passaggi in più.</p>
