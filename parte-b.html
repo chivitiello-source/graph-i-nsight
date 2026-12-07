@@ -1,0 +1,50 @@
+<section id="matrice" data-n="Matrice">
+<h2>3. La matrice di adiacenza: dal disegno ai numeri</h2>
+<p>Un computer non “vede” un disegno: legge tabelle di numeri. La <b>matrice di adiacenza M</b> di un grafo con <i>n</i> vertici ha <i>n</i> righe e <i>n</i> colonne. Ogni cella <b>M[i][j]</b> risponde a: “c’è un arco dal vertice <i>i</i> al vertice <i>j</i>?” <b>1</b> = sì, <b>0</b> = no.</p>
+<p>Esempio: il grafo con 4 vertici e 3 archi (AB, AC, BD).</p>
+<table><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>grado</th></tr>
+<tr><th>A</th><td>0</td><td>1</td><td>1</td><td>0</td><td>2</td></tr>
+<tr><th>B</th><td>1</td><td>0</td><td>0</td><td>1</td><td>2</td></tr>
+<tr><th>C</th><td>1</td><td>0</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><th>D</th><td>0</td><td>1</td><td>0</td><td>0</td><td>1</td></tr></table>
+<h3>Come si costruisce e si legge</h3>
+<p>Scrivi i nomi dei vertici sulle righe e sulle colonne, nello stesso ordine. Per ogni coppia chiediti “sono collegati?” e scrivi 1 o 0. Per leggerla, cerca la riga del primo vertice e la colonna del secondo: riga A, colonna B = 1, quindi A e B sono collegati; riga C, colonna D = 0, quindi non lo sono.</p>
+<h3>Tre cose da notare</h3>
+<ul><li><b>Diagonale di zeri</b>: nessuno è “amico di se stesso” (grafo semplice, senza cappi).</li>
+<li><b>Simmetria</b> nei grafi non orientati: M[i][j] = M[j][i]. È la traduzione algebrica di “l’amicizia è reciproca”; riflettendo la tabella lungo la diagonale si ottiene la stessa tabella (utile per scovare errori).</li>
+<li><b>Somma di una riga = grado</b>: riga A: 0+1+1+0 = 2; riga C: 1. Sommando tutti i gradi: 2+2+1+1 = 6 = 2×3 archi (il lemma delle strette di mano ritrovato nella tabella).</li></ul>
+<h3>Grafi orientati e pesati</h3>
+<p><b>Orientato</b>: la matrice non è più simmetrica. Se Anna segue Bruno, M[Anna][Bruno] = 1 ma M[Bruno][Anna] può restare 0. La <b>somma della riga</b> dice quanti account segui, la <b>somma della colonna</b> quanti follower hai. <b>Pesato</b>: al posto dell’1 si scrive il peso, e 0 (o ∞) indica “nessuna strada”.</p>
+<table><tr><th>Orientato</th><th>Anna</th><th>Bruno</th><th>Chiara</th></tr>
+<tr><td>Anna</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>Bruno</td><td>0</td><td>0</td><td>1</td></tr>
+<tr><td>Chiara</td><td>1</td><td>0</td><td>0</td></tr></table>
+<p>Anna→Bruno→Chiara→Anna: un ciclo di follow. Pesato (A–B costa 4, A–C costa 2, B–C costa 7): riga A = (0, 4, 2), riga B = (4, 0, 7), riga C = (2, 7, 0).</p>
+<div class="box g"><b>Matrice o lista di adiacenza?</b><p>La matrice ha n×n celle anche quando quasi tutte sono zeri inutili. Instagram ha miliardi di utenti, ma ognuno conosce una piccolissima parte degli altri: una matrice sarebbe quasi tutta zeri. Si usa allora una <b>lista</b>: per ogni vertice, solo l’elenco dei vicini (A: [B, C]; B: [A, D]; C: [A]; D: [B]).</p><p><b>Rete fitta → matrice; rete rada → lista.</b></p></div>
+</section>
+
+<section id="logica" data-n="Logica">
+<h2>4. Logica e matrici: 0 e 1 sono Vero e Falso</h2>
+<p>Nella matrice 0 e 1 possono essere letti come valori di verità: 1 = VERO (“sono amici”), 0 = FALSO. Così si usa la logica proposizionale per interrogare la rete.</p>
+<table><tr><th>p</th><th>q</th><th>p AND q</th><th>p OR q</th><th>NOT p</th></tr>
+<tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+<tr><td>0</td><td>0</td><td>0</td><td>0</td><td>1</td></tr></table>
+<ul><li><b>AND (∧)</b>: vero solo se entrambi sono veri → “ha entrambe le caratteristiche”.</li>
+<li><b>OR (∨)</b>: vero se almeno uno è vero → “ha almeno una delle due”.</li>
+<li><b>NOT (¬)</b>: inverte il valore.</li></ul>
+<h3>Esempio: gli amici in comune</h3>
+<p>Cinque persone con amicizie A–B, A–C, B–C, B–D, C–D, D–E. Amici in comune tra B e C? Una persona X lo è se (B è amico di X) AND (C è amico di X). Si confrontano le righe di B e C colonna per colonna:</p>
+<table><tr><th></th><th>A</th><th>B</th><th>C</th><th>D</th><th>E</th></tr>
+<tr><td>riga B</td><td>1</td><td>0</td><td>1</td><td>1</td><td>0</td></tr>
+<tr><td>riga C</td><td>1</td><td>1</td><td>0</td><td>1</td><td>0</td></tr>
+<tr><td><b>B AND C</b></td><td>1</td><td>0</td><td>0</td><td>1</td><td>0</td></tr></table>
+<p>Le colonne B e C valgono 0 perché nessuno è amico di se stesso. Gli 1 sono in A e D: <b>A e D sono gli amici in comune</b>.</p>
+<h3>Un passo avanti: moltiplicare la matrice</h3>
+<p>Moltiplicando M per se stessa (M × M = M²) la cella [i][j] conta i <b>cammini di lunghezza 2</b> da i a j, cioè le vie “passando per un amico di mezzo”. Per calcolare una cella: riga i della prima matrice, colonna j della seconda, si moltiplicano a coppie e si somma.</p>
+<p>Grafo AB, AC, BD, da A a D: riga A = (0,1,1,0), colonna D = (0,1,0,0) → (0·0)+(1·1)+(1·0)+(0·0) = 1. Un’unica strada, A→B→D. Ogni prodotto vale 1 solo se “A è amico di K e K è amico di D” (un AND), e la somma conta quanti intermedi K esistono.</p>
+<div class="box g"><b>Idea chiave</b><p>Con M ottieni gli amici, con M² gli amici di amici, con M³ i cammini di lunghezza 3, e così via. È l’idea dei suggerimenti “Persone che potresti conoscere”: molti amici in comune rendono probabile che vi conosciate.</p></div>
+<details><summary>Quiz svolto: perché la diagonale di M² contiene i gradi?</summary>
+<p>La cella [A][A] conta i cammini di lunghezza 2 che partono da A e tornano ad A: hanno la forma A→K→A, “vado da un amico e torno indietro”. Ce n’è uno per ogni amico di A, quindi il valore è il grado di A. Verifica: riga A · colonna A = (0·0)+(1·1)+(1·1)+(0·0) = 2 ✓.</p></details>
+</section>
