@@ -1,0 +1,64 @@
+<section id="grafi" data-n="Grafi">
+<h2>1. Cos’è un grafo?</h2>
+<h3>Una nuova idea di geometria</h3>
+<p>La geometria che conosci si occupa di misure: lunghezze, angoli, aree. La teoria dei grafi si pone un’altra domanda: <b>chi è collegato con chi?</b> Non importa se una strada è lunga o corta, dritta o curva: importa solo che colleghi due città. Questa geometria, che ignora le misure e guarda solo le connessioni, si chiama <b>topologia</b>. La mappa della metropolitana è sbagliata per le distanze reali, ma è perfetta per capire dove cambiare linea: è, in pratica, un grafo.</p>
+<h3>La definizione: solo due ingredienti</h3>
+<ul><li><b>Vertici</b> (o nodi), insieme <b>V</b>: i “punti” (persone, città, computer).</li>
+<li><b>Archi</b> (o lati), insieme <b>E</b>: le “linee” che uniscono due vertici (amicizie, strade, cavi).</li></ul>
+<p>Si scrive <b>G = (V, E)</b>. Esempio: V = {A, B, C} ed E = {AB, BC} è un grafo con 3 vertici e 2 archi. A è unito a B e B è unito a C, ma A e C <b>non</b> si toccano direttamente: per andare da A a C si passa da B.</p>
+<div class="box"><b>Il disegno non è il grafo</b><p>Se cancelli il disegno e tieni solo l’elenco “chi è collegato con chi”, hai ancora tutto il grafo. Lo stesso grafo si può disegnare in infiniti modi: contano solo le connessioni, non la lunghezza delle linee.</p></div>
+<table><tr><th>Situazione</th><th>Vertici</th><th>Archi</th></tr>
+<tr><td>Facebook</td><td>persone</td><td>amicizie</td></tr>
+<tr><td>Instagram</td><td>account</td><td>“segue”</td></tr>
+<tr><td>Mappa stradale</td><td>incroci o città</td><td>strade</td></tr>
+<tr><td>Internet</td><td>computer, router</td><td>cavi, collegamenti</td></tr>
+<tr><td>Metropolitana</td><td>stazioni</td><td>tratte</td></tr>
+<tr><td>Diffusione di un virus</td><td>persone</td><td>contatti fisici</td></tr></table>
+<h3>I tre tipi di grafo</h3>
+<ul><li><b>Non orientato</b>: la relazione è reciproca. Se Anna è amica di Bruno, Bruno è amico di Anna (Facebook, strada a doppio senso).</li>
+<li><b>Orientato</b> (digrafo): gli archi hanno una freccia. Su Instagram posso seguire un cantante senza che lui segua me.</li>
+<li><b>Pesato</b>: ogni arco ha un numero, il peso (km, minuti, costo). Google Maps cerca il percorso con la somma dei pesi minima.</li></ul>
+<p>Le tre idee si combinano: una mappa stradale è orientata (sensi unici) e pesata (tempi).</p>
+<h3>Il vocabolario essenziale</h3>
+<p>Esempio di riferimento: il quadrato con archi AB, AC, BD, CD.</p>
+<table><tr><th>Termine</th><th>Significato</th><th>Nel quadrato</th></tr>
+<tr><td>Grado</td><td>numero di archi che toccano il vertice (quanti amici ha)</td><td>A tocca AB e AC: grado 2</td></tr>
+<tr><td>Grado uscente / entrante</td><td>nei digrafi: frecce che partono (quanti seguo) / che arrivano (follower)</td><td>—</td></tr>
+<tr><td>Cammino</td><td>sequenza di archi consecutivi; lunghezza = numero di archi</td><td>A→B→D: lunghezza 2</td></tr>
+<tr><td>Ciclo</td><td>cammino che torna al punto di partenza</td><td>A→B→D→C→A: lunghezza 4</td></tr>
+<tr><td>Connesso</td><td>da ogni vertice si arriva a ogni altro</td><td>il quadrato lo è</td></tr>
+<tr><td>Componente connessa</td><td>un “pezzo” separato di un grafo non connesso</td><td>—</td></tr>
+<tr><td>Vertici adiacenti</td><td>uniti direttamente da un arco</td><td>A e B sì, A e D no</td></tr>
+<tr><td>Distanza</td><td>lunghezza del cammino più corto</td><td>A–D: distanza 2</td></tr>
+<tr><td>Grafo semplice</td><td>senza cappi (arco da un vertice a sé stesso) né archi doppi</td><td>—</td></tr></table>
+</section>
+
+<section id="eulero" data-n="Eulero">
+<h2>2. Eulero e i ponti di Königsberg (1736)</h2>
+<p>Nella città di Königsberg (oggi Kaliningrad) il fiume Pregel formava un’isola e divideva la città in quattro zone di terra, collegate da <b>7 ponti</b>. Gli abitanti si chiedevano: è possibile una passeggiata che attraversi ogni ponte esattamente una volta? Nessuno ci riusciva, ma nessuno sapeva spiegare perché. Dire “non ci riesco” è diverso da dire “è impossibile”: per la seconda serve una dimostrazione.</p>
+<h3>L’idea geniale: l’astrazione</h3>
+<p>Leonhard Euler (Eulero) si chiese quali informazioni servissero davvero. La forma delle isole, la lunghezza dei ponti, il colore delle case sono irrilevanti. Servono solo le zone di terra (vertici) e i ponti (archi). Nacque così la teoria dei grafi.</p>
+<p>Il grafo di Königsberg è un <b>multigrafo</b>: due coppie di ponti sono archi paralleli. A = isola, B = riva nord, C = riva sud, D = zona est.</p>
+<table><tr><th>Zona</th><th>Ponti che la toccano</th><th>Grado</th></tr>
+<tr><td>A (isola)</td><td>2 (con B) + 2 (con C) + 1 (con D)</td><td>5</td></tr>
+<tr><td>B (nord)</td><td>2 (con A) + 1 (con D)</td><td>3</td></tr>
+<tr><td>C (sud)</td><td>2 (con A) + 1 (con D)</td><td>3</td></tr>
+<tr><td>D (est)</td><td>1 (con A) + 1 (con B) + 1 (con C)</td><td>3</td></tr></table>
+<p>7 ponti = 7 archi; somma dei gradi: 5+3+3+3 = 14 = 2×7.</p>
+<h3>Il ragionamento di Eulero, passo per passo</h3>
+<p>Immagina di attraversare ogni ponte una sola volta e guarda cosa succede in una zona X.</p>
+<table><tr><th>Caso</th><th>Cosa accade in X</th><th>Grado di X</th></tr>
+<tr><td>X intermedia (né partenza né arrivo)</td><td>ogni visita usa due ponti: uno per entrare, uno per uscire</td><td><b>pari</b></td></tr>
+<tr><td>X è la partenza (arrivo altrove)</td><td>la prima mossa è un’uscita senza entrata; il resto va a coppie</td><td><b>dispari</b></td></tr>
+<tr><td>X è l’arrivo (partenza altrove)</td><td>l’ultima mossa è un’entrata senza uscita</td><td><b>dispari</b></td></tr>
+<tr><td>Partenza = arrivo</td><td>uscita iniziale ed entrata finale si compensano</td><td><b>pari</b> (tutti)</td></tr></table>
+<p>Quindi un percorso ha <b>0 vertici dispari</b> (se si chiude) oppure <b>esattamente 2</b> (partenza e arrivo). A Königsberg i gradi sono 5, 3, 3, 3: <b>quattro</b> vertici dispari. La passeggiata è impossibile, e non per mancanza di fantasia: è la struttura della città a vietarla.</p>
+<div class="box g"><b>Teorema di Eulero</b><p>Sia G un grafo <b>connesso</b>. Esiste un <b>circuito euleriano</b> (torna al punto di partenza e usa ogni arco una volta) <b>se e solo se</b> tutti i vertici hanno grado pari. Esiste un <b>cammino euleriano</b> (parte e arriva in punti diversi) <b>se e solo se</b> i vertici dispari sono esattamente due.</p>
+<p><i>Necessaria</i>: l’abbiamo dimostrata col ragionamento entrata/uscita. <i>Sufficiente</i>: se i gradi sono così, il percorso esiste davvero (si dimostra costruendolo). Serve la connessione: se il grafo fosse in due pezzi, nessun percorso potrebbe usarli tutti.</p></div>
+<h3>Il lemma delle strette di mano</h3>
+<p><b>La somma dei gradi di tutti i vertici è uguale al doppio del numero degli archi.</b> Ogni arco ha due estremità, quindi viene contato due volte, una per ciascun vertice. A Königsberg: 5+3+3+3 = 14 = 2×7 ✓.</p>
+<p><b>Conseguenza:</b> la somma dei gradi è pari. Ogni numero dispari “inverte” la parità della somma, quindi per ottenere un totale pari servono un numero pari di addendi dispari: i vertici di grado dispari sono sempre in numero pari. Non esiste una festa in cui un numero dispari di persone abbia stretto un numero dispari di mani.</p>
+<h3>Un esempio da provare</h3>
+<p>Quadrato con le due diagonali: 4 vertici, 6 archi, tutti di grado 3, quindi 4 vertici dispari e nessun percorso. Tolta la diagonale 2–4, i vertici 2 e 4 passano a grado 2: restano 2 vertici dispari (1 e 3). Un cammino: <b>1→2→3→4→1→3</b>, che usa i 5 archi una volta sola.</p>
+<div class="box"><b>Curiosità storica</b><p>Nel 1944-45 due ponti furono distrutti dai bombardamenti e altri due demoliti per costruire un’autostrada. Oggi ne restano cinque: due zone hanno grado 2 e due grado 3, quindi il percorso di Eulero è <b>diventato possibile</b>, a patto di partire da un’isola e finire sull’altra.</p></div>
+  </section>
