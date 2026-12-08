@@ -1,0 +1,12 @@
+<section id="esercizi" data-n="Esercizi">
+<h2>10. Esercizi svolti</h2>
+<p>Prova a risolverli da solo, poi tocca la domanda per vedere la soluzione.</p>
+<details><summary>1. Un grafo ha 5 vertici con gradi 2, 2, 3, 3, 2. Quanti archi ha?</summary><p>Somma dei gradi: 2+2+3+3+2 = 12. Per il lemma delle strette di mano gli archi sono 12 ÷ 2 = <b>6</b>.</p></details>
+<details><summary>2. Esiste un grafo con 5 vertici e gradi 1, 2, 2, 3, 3?</summary><p>Somma: 1+2+2+3+3 = 11, dispari, ma deve essere il doppio degli archi. <b>No.</b> (Equivalente: i vertici dispari sarebbero 3, e devono essere in numero pari.)</p></details>
+<details><summary>3. Matrice del grafo orientato A→B, B→C, C→A, C→B</summary><p>Riga = da dove parte la freccia. Riga A: (0,1,0); riga B: (0,0,1); riga C: (1,1,0).</p></details>
+<details><summary>4. Nel grafo del capitolo 4, quanti amici in comune hanno A e D?</summary><p>Riga A = (0,1,1,0,0), riga D = (0,1,1,0,1). AND colonna per colonna: (0,1,1,0,0). Due: <b>B e C</b>.</p></details>
+<details><summary>5. Con 10 contatti a testa, quanti passaggi servono almeno per raggiungere 1.000.000 di persone?</summary><p>Serve 1 + 10·(9<sup>k</sup> − 1)/8 ≥ 10<sup>6</sup>. Per k = 6 si ottiene 664.301 (non basta); per k = 7 si ottiene 5.978.711. Servono almeno <b>7 passaggi</b>.</p></details>
+<details><summary>6. Una rete di 10<sup>6</sup> persone si espande con ε = 9. Quanto vale al più la distanza?</summary><p>N/2 = 5·10<sup>5</sup>; log<sub>10</sub>(5·10<sup>5</sup>) ≈ 5,7, quindi r = 6 e la distanza è al più 2r = <b>12</b>.</p></details>
+<details><summary>7. In una rete metà delle persone ha 2 contatti e metà ne ha 6. Qual è la soglia epidemica?</summary><p>⟨k⟩ = 0,5·2 + 0,5·6 = 4. ⟨k²⟩ = 0,5·4 + 0,5·36 = 20. Quindi q = 20/4 = 5 e la soglia è p &gt; 1/(q − 1) = 1/4 = <b>0,25</b>. Con 4 contatti per tutti sarebbe 1/3: la differenza di contatti abbassa la soglia.</p></details>
+<details><summary>8. Con la matrice K dei ponti di Königsberg, che cosa restituisce numero_archi(K)?</summary><p>I gradi sono 5, 3, 3, 3: somma 14, quindi 14 // 2 = <b>7</b>, come i sette ponti.</p></details>
+</section>
