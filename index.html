@@ -33,8 +33,16 @@ summary{font-weight:600}
 #home{display:none;max-width:760px;margin:auto}#home.on{display:block}
 .hero h1{font-size:2rem;margin:26px 0 4px}
 .hero p{opacity:.8;margin:0 0 18px}
-.grid{display:flex;flex-direction:column;gap:8px}
-.q{margin:0 6px 4px;font-style:italic;color:var(--o);font-size:.95rem}
+.guide{display:flex;gap:10px;align-items:flex-end}
+.guide svg{flex:none}
+.bubble{background:var(--c);border:1px solid var(--b);border-radius:18px 18px 18px 4px;padding:10px 14px;line-height:1.45}
+#gs{max-width:760px;margin:auto;padding:12px 16px 0}
+.yn{display:flex;gap:8px;margin-top:10px}
+.yn button{border:1px solid var(--b);background:var(--c);color:var(--t);border-radius:20px;padding:8px 22px;font:inherit}
+.yn button.y{background:var(--a);color:#fff;border-color:var(--a)}
+.yn button[hidden]{display:none}
+.grid{display:flex;flex-direction:column;gap:8px;margin-top:18px}
+.grid[hidden]{display:none}
 .card{display:flex;flex-direction:column;gap:2px;text-align:left;background:var(--c);border:1px solid var(--b);color:var(--t);border-radius:22px;padding:9px 18px;font:inherit}
 .card i{font-style:normal;color:var(--a);font-weight:700}
 .card b{color:var(--p);font-size:1.05rem}
@@ -50,6 +58,19 @@ summary{font-weight:600}
 <script>
 const err=m=>{const d=document.getElementById('err');d.hidden=false;d.textContent+=' '+m};
 addEventListener('error',e=>err((e.filename||'').split('/').pop()+': '+e.message));
+const eu=w=>'<svg viewBox="0 0 100 110" width="'+w+'" height="'+Math.round(w*1.1)+'" role="img" aria-label="Eulero">'
++'<path d="M8 110Q10 78 50 74Q90 78 92 110Z" fill="#3b6ea8"/>'
++'<rect x="44" y="64" width="12" height="14" fill="#e8b98f"/>'
++'<path d="M36 76L50 98L64 76Q50 84 36 76Z" fill="#f4f4f6"/>'
++'<path d="M20 52Q14 16 50 14Q86 16 80 52Q86 74 70 78Q76 62 72 46L28 46Q24 62 30 78Q14 74 20 52Z" fill="#e9e9ef" stroke="#b9b9c6"/>'
++'<ellipse cx="50" cy="50" rx="19" ry="25" fill="#f0c9a4"/>'
++'<path d="M30 40Q50 28 70 40Q50 34 30 40Z" fill="#e9e9ef"/>'
++'<circle cx="42" cy="48" r="2.3" fill="#2a2e33"/>'
++'<path d="M56 48h7" stroke="#2a2e33" stroke-width="2" stroke-linecap="round"/>'
++'<path d="M38 42q4-3 8 0M55 42q4-3 8 0" stroke="#8a8a96" fill="none" stroke-width="1.5"/>'
++'<path d="M50 50L47 62L53 62" fill="none" stroke="#c9976f" stroke-width="1.6" stroke-linejoin="round"/>'
++'<path d="M43 69Q50 74 57 69" fill="none" stroke="#8a4b3a" stroke-width="1.8" stroke-linecap="round"/>'
++'</svg>';
 (async()=>{
 const V=Date.now();
 try{
@@ -71,15 +92,33 @@ distanze:'Sei gradi di separazione, BFS e crescita esponenziale.',
 pandemie:'Come un virus corre su un grafo e come fermarlo.',
 dimostrazione:'Che cosa si può dimostrare sul mondo piccolo.',
 esercizi:'Esercizi svolti e glossario.'};
+const G={
+grafi:'Qui nasce tutto: punti e linee. Parti da qui, il resto verrà da sé.',
+eulero:'Questa è la mia storia: i sette ponti di Königsberg. Capisci perché non si può?',
+matrice:'Ora trasformiamo i disegni in numeri, così anche un computer li capisce.',
+logica:'Con 0 e 1 e un po’ di logica scopriamo gli amici in comune.',
+python:'Un po’ di codice: la matrice diventa un programma.',
+distanze:'Sei gradi di separazione: vediamo perché il mondo è piccolo.',
+pandemie:'I grafi aiutano anche a fermare un virus: tutto sta nei collegamenti.',
+dimostrazione:'La parte più seria: che cosa si può dimostrare davvero e che cosa no.',
+esercizi:'Mettiti alla prova! Se hai fatto tutto il percorso, sei pronto.'};
 const home=document.createElement('div');home.id='home';
-home.innerHTML='<div class="hero"><h1>graph-i-nsight</h1><p>La matematica delle reti e dei contatti: dai ponti di Königsberg ai social network.</p></div><div class="grid"><p class="q">seriamente hai tempo da sprecare per questo?</p></div>';
+home.innerHTML='<div class="hero"><h1>graph-i-nsight</h1><p>La matematica delle reti e dei contatti: dai ponti di Königsberg ai social network.</p></div>'
++'<div class="guide">'+eu(84)+'<div><div class="bubble"></div><div class="yn"><button class="y">Sì</button><button class="n">No</button></div></div></div>'
++'<div class="grid" hidden></div>';
 document.querySelector('main').prepend(home);
+const hb=home.querySelector('.bubble'),ys=home.querySelector('.y'),no=home.querySelector('.n'),g=home.querySelector('.grid');
+let yes=false;
 const bar=document.createElement('div');bar.id='bar';
 bar.innerHTML='<button>⌂ Home</button><span></span>';
 document.querySelector('main').before(bar);
+const gs=document.createElement('div');gs.id='gs';gs.className='guide';
+gs.innerHTML=eu(46)+'<div class="bubble"></div>';
+bar.after(gs);
 function showHome(){
   S.forEach(x=>x.classList.remove('on'));
-  home.classList.add('on');bar.style.display='none';
+  home.classList.add('on');bar.style.display='none';gs.style.display='none';
+  hb.textContent=yes?'Dove vuoi andare? Scegli un capitolo o riparti dal primo.':'Ciao, sono Eulero! Vuoi sapere di più sui grafi?';
   history.replaceState(null,'',location.pathname);
   scrollTo(0,0);
 }
@@ -88,15 +127,27 @@ const og=go;
 go=function(i){
   if(i<0)return showHome();
   home.classList.remove('on');og(i);
-  bar.style.display='flex';
+  bar.style.display='flex';gs.style.display='flex';
   bar.lastChild.textContent=S[i].querySelector('h2').textContent;
+  gs.lastChild.textContent=G[S[i].id]||'';
 };
-const g=home.querySelector('.grid');
 S.forEach((x,i)=>{
   const b=document.createElement('button');b.className='card';
   b.innerHTML='<i>'+(i+1)+'</i><b>'+x.dataset.n+'</b><small>'+(D[x.id]||'')+'</small>';
   b.onclick=()=>go(i);g.append(b);
 });
+ys.onclick=()=>{
+  if(!yes){
+    yes=true;
+    hb.textContent='Perfetto, ti accompagno io! Parti dal primo capitolo o scegli tu.';
+    ys.textContent='Inizia dal capitolo 1 →';no.hidden=true;g.hidden=false;
+  }else go(0);
+};
+no.onclick=()=>{
+  hb.textContent='Va bene, alla prossima! Arrivederci.';
+  ys.hidden=true;no.hidden=true;
+  setTimeout(()=>{window.close();setTimeout(()=>location.replace('about:blank'),300)},1500);
+};
 document.body.classList.add('h');
 showHome();
 }catch(e){err('home: '+e.message)}
