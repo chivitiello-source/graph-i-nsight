@@ -1,23 +1,8 @@
-<section id="distanze" data-n="Distanze">
-<h2>6. I sei gradi di separazione e il mondo piccolo</h2>
-<p>Nel 1967 lo psicologo Stanley Milgram fece spedire delle lettere affidandole solo a conoscenti che potessero avvicinarle a un destinatario sconosciuto: in media servirono circa <b>sei passaggi</b>. Non tutte le lettere arrivarono, quindi i risultati vanno letti con cautela, ma l’idea di un mondo “piccolo” è stata confermata da molti studi su grandi reti.</p>
-<p>Nei grafi la <b>distanza</b> è la lunghezza del cammino più corto; il <b>diametro</b> è la più grande tra tutte le distanze (in una catena A–B–C–D vale 3).</p>
-<h3>Come si calcola la distanza: visita in ampiezza (BFS)</h3>
-<ul><li><b>Livello 0</b>: tu. <b>Livello 1</b>: i tuoi amici (distanza 1). <b>Livello 2</b>: gli amici dei tuoi amici <b>non ancora incontrati</b> (distanza 2), e così via.</li>
-<li>Ci si ferma quando si trova la persona (la distanza è il numero del livello) o non ci sono più nuovi vertici (nessun cammino).</li>
-<li><b>Regola d’oro: non rivisitare</b> chi hai già incontrato, altrimenti si gira in tondo. La BFS trova il cammino più corto perché esplora tutto il livello k prima del livello k+1.</li></ul>
-<h3>Perché bastano pochi passaggi? La crescita esponenziale</h3>
-<p>Con 40 amici per persona:</p>
-<table><tr><th>Livello</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
-<tr><td>Persone raggiunte</td><td>40</td><td>1.600</td><td>64.000</td><td>2,56 mln</td><td>102 mln</td><td>4,1 mld</td></tr></table>
-<p>A ogni passo il numero si <b>moltiplica</b> per 40 invece di sommare 40. Al sesto livello si raggiungono oltre 4 miliardi di persone; al settimo si supera la popolazione mondiale (circa 8 miliardi). Il calcolo è una stima ottimistica: molti amici dei tuoi amici sono anche amici tuoi, quindi parte delle persone è contata più volte e la crescita reale è più lenta. Resta valido il messaggio: bastano pochi “salti”, perché qualche scorciatoia ti porta dall’altra parte del mondo.</p>
-</section>
-
 <section id="pandemie" data-n="Pandemie">
-<h2>7. Reti e pandemie</h2>
+<h2>6. Reti e pandemie</h2>
 <p>Un virus si diffonde seguendo gli archi di un grafo: ogni vertice contagiato può infettare i suoi vicini. I <b>super-diffusori</b> (vertici con grado altissimo) sono pericolosi: bastano pochi per raggiungere molte persone. Le misure di contenimento sono vere operazioni sul grafo. In questo capitolo costruiamo un modello semplice, ne ricaviamo una regola numerica e la proviamo con il computer. È un modello didattico, non una previsione medica.</p>
 
-<h3>7.1 Tre stati: il modello SIR</h3>
+<h3>6.1 Tre stati: il modello SIR</h3>
 <p>Ogni persona (vertice) si trova in uno di tre stati e li attraversa in ordine:</p>
 <table><tr><th>Stato</th><th>Nome</th><th>Significato</th></tr>
 <tr><td><b>S</b></td><td>Suscettibile</td><td>può ammalarsi</td></tr>
@@ -25,20 +10,20 @@
 <tr><td><b>R</b></td><td>Rimossa</td><td>guarita, immune o isolata: non contagia più</td></tr></table>
 <p>Ogni arco tra un infetto e un suscettibile è un’<b>occasione di contagio</b>, che riesce con probabilità <b>p</b> (la trasmissibilità). Per semplicità, ogni infetto contagia una sola volta, nel turno successivo al proprio contagio, e poi passa a R.</p>
 
-<h3>7.2 Il contagio a generazioni</h3>
-<p>Il primo infetto è il “paziente zero” (generazione 0). Le persone che contagia sono la generazione 1, quelle contagiate da loro la generazione 2, e così via. È la visita in ampiezza del capitolo 6, con una differenza: si percorrono solo gli archi in cui il contagio riesce.</p>
+<h3>6.2 Il contagio a generazioni</h3>
+<p>Il primo infetto è il “paziente zero” (generazione 0). Le persone che contagia sono la generazione 1, quelle contagiate da loro la generazione 2, e così via. È la visita in ampiezza (BFS) del paragrafo 5.5, con una differenza: si percorrono solo gli archi in cui il contagio riesce.</p>
 <p>Prendiamo la rete del capitolo 5 (Anna–Bruno, Anna–Chiara, Bruno–Davide) con p = 1, cioè contagio sicuro, e paziente zero Anna:</p>
 <ul><li>Generazione 1: Anna contagia Bruno e Chiara.</li>
 <li>Generazione 2: Bruno contagia Davide.</li>
 <li>Risultato: 4 contagiati in 2 generazioni.</li></ul>
 <p>Se Bruno viene isolato prima dell’arrivo del virus, Anna contagia solo Chiara e il virus si ferma: 2 contagiati. Davide è salvo perché <b>Bruno era il suo unico collegamento</b>: togliere quel vertice spezza la rete.</p>
 
-<h3>7.3 La regola della soglia</h3>
+<h3>6.3 La regola della soglia</h3>
 <p>Un contagiato (che non sia il paziente zero) ha <b>k − 1</b> vicini che potrebbe contagiare, perché uno dei suoi k contatti è la persona che lo ha infettato. Se ogni occasione riesce con probabilità p, il numero medio di nuovi contagi per ogni infetto è:</p>
 <div class="box g"><b>Numero di riproduzione</b><p>R = p · (k − 1)</p><p>Se <b>R &gt; 1</b> ogni generazione è più numerosa della precedente e l’epidemia esplode. Se <b>R &lt; 1</b> ogni generazione è più piccola e il virus si spegne da solo.</p></div>
 <p>Esempio: tutti hanno 4 contatti, quindi R = 3p. L’epidemia parte se 3p &gt; 1, cioè se <b>p &gt; 1/3</b>. Il valore p = 1/3 è la <b>soglia epidemica</b>. Ridurre p (mascherine, igiene, finestre aperte) significa scendere sotto la soglia senza toccare i contatti.</p>
 
-<h3>7.4 Gli hub cambiano tutto</h3>
+<h3>6.4 Gli hub cambiano tutto</h3>
 <p>Il calcolo precedente vale se tutti hanno lo stesso numero di contatti. Nelle reti reali no, e la differenza è enorme. Il motivo è il <b>paradosso dell’amicizia</b>: <i>in media i tuoi amici hanno più amici di te</i>. Una persona con 22 contatti compare nelle liste di amici di 22 persone, quindi seguendo un arco a caso si arriva più spesso agli hub che alle persone con pochi contatti.</p>
 <p>Il numero giusto da usare non è il grado medio ⟨k⟩, ma il grado medio <b>di un vicino</b>: q = ⟨k²⟩ / ⟨k⟩, dove ⟨k²⟩ è la media dei quadrati dei gradi. La soglia diventa <b>p &gt; 1/(q − 1)</b>. Confrontiamo due reti con lo stesso numero medio di contatti:</p>
 <table><tr><th>Rete</th><th>Contatti</th><th>⟨k⟩</th><th>⟨k²⟩</th><th>q</th><th>Soglia p</th></tr>
@@ -47,7 +32,7 @@
 <p>Come si ottengono i numeri della rete B: ⟨k⟩ = 0,9·2 + 0,1·22 = 4; ⟨k²⟩ = 0,9·4 + 0,1·484 = 52; q = 52/4 = 13. Con la <b>stessa media di contatti</b>, la soglia scende da circa 33% a circa 8%: basta un virus 4 volte meno contagioso per scatenare un’epidemia.</p>
 <p>Il calcolo è intuitivo e vale per reti in cui i contatti si formano a caso, a parità di gradi. Nella realtà gli amici si conoscono tra loro (clustering) e i numeri cambiano, ma il messaggio resta: <b>gli hub abbassano la soglia</b>. Anche per le malattie vere, diversi studi stimano che una piccola frazione dei casi sia responsabile di gran parte dei contagi.</p>
 
-<h3>7.5 Le misure di contenimento come operazioni sul grafo</h3>
+<h3>6.5 Le misure di contenimento come operazioni sul grafo</h3>
 <table><tr><th>Misura</th><th>Che cosa succede al grafo</th></tr>
 <tr><td>Mascherine, igiene, aerazione</td><td>si riduce p: ogni arco è meno pericoloso</td></tr>
 <tr><td>Lockdown e distanziamento</td><td>si tagliano archi: calano k e q</td></tr>
@@ -56,13 +41,13 @@
 <tr><td>Tracciamento dei contatti</td><td>si visitano i vicini di un caso: livelli 1 e 2 della BFS</td></tr></table>
 <div class="box g"><b>Esempio</b><p>Due gruppi di persone sono collegati solo da un hub P. Finché P è attivo, il virus passa da un gruppo all’altro. Se P viene isolato, la rete si spezza in due componenti: il <i>focolaio</i> resta da una parte, il <i>gruppo salvo</i> dall’altra.</p></div>
 
-<h3>7.6 Vaccinare chi?</h3>
+<h3>6.6 Vaccinare chi?</h3>
 <p><b>Se tutti si mescolano con tutti</b>, per fermare un’epidemia con numero di riproduzione R<sub>0</sub> (il valore di R all’inizio, quando nessuno è immune) bisogna rendere immune una frazione <b>1 − 1/R<sub>0</sub></b> della popolazione. È l’<b>immunità di gregge</b>: con R<sub>0</sub> = 2 serve il 50%, con R<sub>0</sub> = 3 circa il 67%, con R<sub>0</sub> = 4 il 75%.</p>
 <p><b>Nelle reti con hub</b> si può fare meglio. Nella rete B i 10% di persone con 22 contatti possiedono il 55% di tutte le “estremità” di contatto (2,2 su 4). Se i contatti si formano a caso, circa l’80% dei contatti coinvolge almeno un hub (1 − 0,45² ≈ 0,80). Vaccinare solo quel 10%, quello giusto, taglia circa 4 contatti su 5.</p>
 <p>Problema: non sappiamo chi sono gli hub. Qui aiuta il paradosso dell’amicizia: se scegli una persona a caso e vaccini <b>un suo conoscente</b>, hai molte più probabilità di colpire un hub (in media 13 contatti contro 4). È la strategia dell’“immunizzazione dei conoscenti”, proposta da Cohen, Havlin e ben-Avraham nel 2003: efficace senza conoscere la rete intera.</p>
 
-<h3>7.7 Tracciare i contatti con la BFS</h3>
-<p>Quando si scopre un caso, il tracciamento cerca chi è a distanza 1 (contatti diretti) e a distanza 2 (contatti dei contatti). È la BFS del capitolo 6. Usiamo la lista di adiacenza del capitolo 5 (<code>lista = a_lista(M)</code>).</p>
+<h3>6.7 Tracciare i contatti con la BFS</h3>
+<p>Quando si scopre un caso, il tracciamento cerca chi è a distanza 1 (contatti diretti) e a distanza 2 (contatti dei contatti). È la BFS del paragrafo 5.5. Usiamo la lista di adiacenza del capitolo 5 (<code>lista = a_lista(M)</code>).</p>
 <pre>def contatti_a_livello(lista, caso, livello):
     visti = {caso}
     fronte = {caso}
@@ -75,7 +60,7 @@ print(contatti_a_livello(lista, "Anna", 1))   # ['Bruno', 'Chiara']
 print(contatti_a_livello(lista, "Anna", 2))   # ['Davide']</pre>
 <p>Il <code>set</code> (le graffe senza i due punti) è un insieme: non ammette doppioni, quindi nessuno viene contato due volte. A ogni giro <code>fronte</code> contiene le persone a distanza esattamente uguale al giro corrente.</p>
 
-<h3>7.8 Simulare un’epidemia in Python</h3>
+<h3>6.8 Simulare un’epidemia in Python</h3>
 <p>Mettiamo in codice il modello SIR: a ogni turno ogni infetto prova a contagiare ogni vicino non ancora toccato, con probabilità p, e poi esce dal gioco.</p>
 <pre>import random
 
@@ -101,15 +86,15 @@ def rimuovi(lista, x):            # vaccinare o isolare x
 
 print(epidemia(lista, "Anna", 1.0))                    # (4, 2)
 print(epidemia(rimuovi(lista, "Bruno"), "Anna", 1.0))  # (2, 1)</pre>
-<p>Con p = 1 il risultato è sempre lo stesso e coincide con l’esempio del paragrafo 7.2. Con p minore di 1 entra in gioco il caso: <code>random.random()</code> dà un numero tra 0 e 1, e il contagio riesce se è minore di p. Ogni esecuzione dà un risultato diverso, quindi per capire che cosa succede in media si ripete la simulazione molte volte:</p>
+<p>Con p = 1 il risultato è sempre lo stesso e coincide con l’esempio del paragrafo 6.2. Con p minore di 1 entra in gioco il caso: <code>random.random()</code> dà un numero tra 0 e 1, e il contagio riesce se è minore di p. Ogni esecuzione dà un risultato diverso, quindi per capire che cosa succede in media si ripete la simulazione molte volte:</p>
 <pre>def media(lista, primo, p, prove=1000):
     totale = 0
     for _ in range(prove):
         totale += epidemia(lista, primo, p)[0]
     return totale / prove</pre>
-<p>Prova a cambiare p, a rimuovere persone diverse e a costruire reti più grandi: vedrai la soglia del paragrafo 7.3 comparire da sola, con poche epidemie sotto soglia e tante sopra.</p>
+<p>Prova a cambiare p, a rimuovere persone diverse e a costruire reti più grandi: vedrai la soglia del paragrafo 6.3 comparire da sola, con poche epidemie sotto soglia e tante sopra.</p>
 
-<h3>7.9 Che cosa il modello non dice</h3>
+<h3>6.9 Che cosa il modello non dice</h3>
 <ul><li>Le persone non sono tutte uguali: età, salute e comportamento cambiano p.</li>
 <li>I contatti cambiano nel tempo: la rete non è fissa come nel disegno.</li>
 <li>Un infetto contagia per più giorni, non in un solo turno, e spesso senza sintomi.</li>
