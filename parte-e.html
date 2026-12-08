@@ -1,4 +1,5 @@
-<h3>8.5 Reti casuali: connessione e distanza media</h3>
+<section id="reti" data-n="Reti casuali">
+<h2>8.5 Reti casuali: connessione e distanza media</h2>
 <p>Un modello semplice: ognuno degli N vertici è collegato a ciascun altro con probabilità p, in modo che il numero medio di contatti sia c = N·p (reti di Erdős–Rényi). Si dimostrano due fatti:</p>
 <ul><li><b>Connessione.</b> Il numero atteso di persone senza alcun contatto è circa N·e<sup>−c</sup>, perché ognuno resta isolato con probabilità circa e<sup>−c</sup>. Questo numero tende a zero quando c supera ln N (soglia di Erdős–Rényi, 1959: oltre questa soglia la rete è connessa con alta probabilità). Per N = 8·10<sup>9</sup> si ha ln N ≈ 22,8: bastano circa 23 contatti a testa. Con c = 40 gli isolati attesi sono 8·10<sup>9</sup>·e<sup>−40</sup> ≈ 3·10<sup>−8</sup>, cioè nessuno.</li>
 <li><b>Distanza tipica.</b> Il numero di persone a distanza k cresce circa come c<sup>k</sup> finché non si esaurisce la popolazione. Imponendo c<sup>k</sup> ≈ N si ottiene <b>k ≈ ln N / ln c</b>. Per N = 8·10<sup>9</sup> e c = 40: k ≈ 22,8 / 3,69 ≈ 6,2: è il nostro “circa sei”.</li></ul>
@@ -19,5 +20,4 @@
 <tr><td>Teorema</td><td>In una rete casuale con c &gt; ln N tutti sono connessi e la distanza tipica è ln N / ln c</td><td>dimostrato (qui in forma intuitiva)</td></tr>
 <tr><td>Dati</td><td>Milgram: 64 catene su 296, media circa 5,2; email (2003): 384 catene; Facebook: 4,74 (2011) e 3,57 (2016)</td><td>misure sperimentali</td></tr>
 <tr><td>Ipotesi</td><td>La rete umana reale soddisfa davvero queste ipotesi per <i>ogni</i> coppia di persone</td><td>non dimostrabile: dipende dai dati</td></tr></table>
-<div class="box"><b>La formula giusta per la maturità</b><p>Non si può dimostrare che <i>ogni</i> coppia di persone sia a sei passaggi. Si può dimostrare che una rete che si espande, o con abbastanza contatti casuali, è connessa ed ha distanze <b>logaritmiche</b> in N; gli esperimenti e i dati su Facebook mostrano che la rete reale si comporta così. Il “sei” è una distanza <b>media</b>, non un limite.</p></div>
 </section>
