@@ -1,0 +1,106 @@
+<section id="maps" data-n="Google Maps">
+<h2>11. Google Maps: tutto insieme</h2>
+<p>Quando chiedi a Google Maps come arrivare da qualche parte, il telefono usa quasi tutto quello che hai imparato in questa guida. Qui mettiamo ogni idea al suo posto. Google non pubblica tutti i dettagli dei suoi sistemi: vedrai i metodi standard dei grafi, che sono il cuore di ogni navigatore, e un esempio reso pubblico dai ricercatori (le previsioni dei tempi di arrivo, paragrafo 11.7).</p>
+
+<h3>11.1 La mappa è un grafo</h3>
+<table><tr><th>Idea della guida</th><th>Nella mappa</th></tr>
+<tr><td>Vertice</td><td>incrocio o punto di svolta</td></tr>
+<tr><td>Arco</td><td>tratto di strada tra due incroci</td></tr>
+<tr><td>Orientato</td><td>sensi unici: una strada a doppio senso sono due archi</td></tr>
+<tr><td>Pesato</td><td>tempo di percorrenza (o distanza) di ogni tratto</td></tr>
+<tr><td>Multigrafo</td><td>due strade parallele tra gli stessi incroci, come i ponti di Königsberg</td></tr>
+<tr><td>Grado</td><td>quante strade partono dall’incrocio: 3 a T, 4 a croce</td></tr>
+<tr><td>Componente connessa</td><td>un’isola senza ponti verso la terraferma</td></tr>
+<tr><td>Cammino</td><td>un itinerario: lunghezza in tratti o somma dei tempi</td></tr></table>
+<p>La mappa sullo schermo è solo il disegno. Il grafo è l’elenco di chi è collegato con chi, con i tempi, come nel capitolo 1.</p>
+
+<h3>11.2 Matrice o lista?</h3>
+<p>Prendi una città con un milione di incroci. La matrice di adiacenza avrebbe 1.000.000 × 1.000.000 = mille miliardi di celle, quasi tutte zero, perché da ogni incrocio partono solo 3 o 4 strade. La lista contiene solo i tratti veri: qualche milione di voci. Rete rada → lista (capitolo 3). Per un grafo pesato la lista diventa un dizionario di dizionari: per ogni incrocio, i vicini e i minuti per raggiungerli.</p>
+
+<h3>11.3 Gradi, Eulero e il postino</h3>
+<p>Il lemma delle strette di mano vale anche qui: gli incroci con un numero dispari di strade (i vicoli ciechi, gli incroci a T) sono sempre in numero pari. Un camion dei rifiuti o uno spazzaneve deve passare in ogni strada: lo può fare senza ripetizioni solo se tutti gli incroci hanno grado pari (circuito euleriano) oppure ne ha esattamente due dispari (cammino euleriano). Nelle città vere gli incroci dispari sono molti, quindi qualche strada va ripetuta. Trovare le ripetizioni che costano meno è il <b>problema del postino cinese</b>, studiato negli anni Sessanta dal matematico Mei-Ko Kwan: Eulero applicato alle strade.</p>
+
+<h3>11.4 Il percorso più veloce: da BFS a Dijkstra</h3>
+<p>La BFS (capitolo 7) trova il percorso con meno tratti, ma Maps vuole quello con meno <b>minuti</b>. L’algoritmo di Dijkstra (1956) funziona come la BFS, con una differenza: invece di una coda “primo arrivato, primo servito” usa una coda in cui esce sempre l’incrocio raggiunto col tempo totale più basso. Se tutti i tratti durano lo stesso, i due algoritmi coincidono.</p>
+<p>Una piccola mappa, tutta a senso unico per semplicità. Ogni numero sono i minuti.</p>
+<pre>import heapq
+
+strade = {
+    "Casa":     {"Bar": 4, "Piazza": 2},
+    "Piazza":   {"Bar": 1, "Ponte": 7},
+    "Bar":      {"Ponte": 3, "Stazione": 6},
+    "Ponte":    {"Ufficio": 2},
+    "Stazione": {"Ufficio": 1},
+    "Ufficio":  {}
+}
+
+def percorso_minimo(strade, partenza, arrivo):
+    tempo = {partenza: 0}
+    prima = {}
+    coda = [(0, partenza)]
+    while coda:
+        t, v = heapq.heappop(coda)      # esce il più vicino
+        if v == arrivo:
+            break
+        if t &gt; tempo[v]:
+            continue                    # voce vecchia: già migliorata
+        for w, minuti in strade[v].items():
+            nuovo = t + minuti
+            if w not in tempo or nuovo &lt; tempo[w]:
+                tempo[w] = nuovo
+                prima[w] = v
+                heapq.heappush(coda, (nuovo, w))
+    if arrivo not in tempo:
+        return None
+    percorso = [arrivo]
+    while percorso[-1] != partenza:
+        percorso.append(prima[percorso[-1]])
+    return tempo[arrivo], percorso[::-1]
+
+print(percorso_minimo(strade, "Casa", "Ufficio"))
+# (8, ['Casa', 'Piazza', 'Bar', 'Ponte', 'Ufficio'])</pre>
+<table><tr><th>Itinerario</th><th>Tratti</th><th>Minuti</th></tr>
+<tr><td>Casa–Piazza–Bar–Ponte–Ufficio</td><td>4</td><td>2+1+3+2 = <b>8</b></td></tr>
+<tr><td>Casa–Bar–Ponte–Ufficio</td><td>3</td><td>4+3+2 = 9</td></tr>
+<tr><td>Casa–Piazza–Bar–Stazione–Ufficio</td><td>4</td><td>2+1+6+1 = 10</td></tr>
+<tr><td>Casa–Bar–Stazione–Ufficio</td><td>3</td><td>4+6+1 = 11</td></tr>
+<tr><td>Casa–Piazza–Ponte–Ufficio</td><td>3</td><td>2+7+2 = 11</td></tr></table>
+<p>La BFS sceglierebbe uno dei percorsi da 3 tratti (9 o 11 minuti), mentre il più veloce ha 4 tratti. Dijkstra richiede tempi mai negativi, cosa sempre vera per le strade. La somma dei gradi uscenti è 8, uguale al numero dei tratti (lemma delle strette di mano per i grafi orientati).</p>
+
+<h3>11.5 Pedaggi, chiusure e logica</h3>
+<p>“Evita i pedaggi” significa togliere archi dal grafo. Ogni tratto ha delle proprietà vere o false, e le opzioni si combinano con la logica del capitolo 4: tieni il tratto se NON ha pedaggio AND NON è autostrada.</p>
+<pre>pedaggi = {("Bar", "Ponte")}
+
+senza_pedaggi = {v: {w: m for w, m in vicini.items() if (v, w) not in pedaggi}
+                 for v, vicini in strade.items()}
+
+print(percorso_minimo(senza_pedaggi, "Casa", "Ufficio"))
+# (10, ['Casa', 'Piazza', 'Bar', 'Stazione', 'Ufficio'])</pre>
+<p>Senza il tratto Bar–Ponte il percorso cambia e costa 2 minuti in più. Una strada chiusa è lo stesso: un arco tolto. Se si tolgono tutti gli archi che portano a un incrocio, questo diventa un’isola, cioè una componente connessa a parte (capitolo 6): in quel caso la funzione risponde <code>None</code>, “nessun percorso”. Un arco la cui rimozione spezza la rete si chiama <b>ponte</b>, proprio come a Königsberg.</p>
+
+<h3>11.6 Perché Maps non è un social network</h3>
+<p>Nei social network il numero di persone a distanza k cresce come c<sup>k</sup> (capitolo 7): bastano circa sei passaggi. Le strade sono diverse: ogni incrocio ha 3 o 4 strade e la mappa è piatta. In una città a griglia le persone, cioè gli incroci, a distanza k sono 4k, e in totale 1 + 2k(k + 1): crescita <b>quadratica</b>, non esponenziale. In una griglia 1000 × 1000 (un milione di incroci) da un angolo all’angolo opposto servono 1998 tratti, non sei. Il limite di Moore (capitolo 8) dice quanti vertici possono stare al massimo a distanza k; le strade restano molto sotto quel limite.</p>
+<p>Per questo un Dijkstra “puro” esplora una zona enorme prima di arrivare. I programmi di navigazione usano scorciatoie standard: A*, che orienta la ricerca verso la meta stimando il tempo con la linea retta, e le gerarchie di strade (strade locali, arterie, autostrade), con scorciatoie precalcolate tra incroci importanti. Non sappiamo quali tra queste tecniche usi esattamente Google. L’idea però è quella dei <b>ponti del mondo piccolo</b> (paragrafo 8.6): pochi archi lunghi accorciano moltissimo le distanze.</p>
+
+<h3>11.7 Il traffico: pesi che cambiano</h3>
+<p>I tempi dei tratti non sono fissi: dipendono dal traffico di adesso e da quello previsto tra 10, 20 o 50 minuti di viaggio. Maps combina il traffico in tempo reale con i modelli storici. Nel 2020 DeepMind e il team di Google Maps hanno annunciato un metodo basato su <b>reti neurali su grafi</b>: la rete stradale è divisa in “supersegmenti”, gruppi di tratti adiacenti che condividono molto traffico, e i tratti vicini si scambiano informazioni lungo gli archi. Così il modello capisce che un ingorgo in una strada laterale si ripercuote su quella principale. È la stessa logica del contagio del capitolo 6, con un ingorgo al posto del virus. Secondo DeepMind, l’accuratezza dei tempi di arrivo è migliorata fino al 50% in città come Berlino, Giacarta, San Paolo, Sydney, Tokyo e Washington.</p>
+
+<h3>11.8 Quante strade ci sono? Le potenze della matrice</h3>
+<p>Il prodotto della matrice (capitolo 4) conta i percorsi. Nella mappa di 11.4 la cella [Casa][Ufficio] di M³ vale 3 (i tre itinerari da 3 tratti della tabella), quella di M⁴ vale 2 (i due da 4 tratti). Non serve Dijkstra per contare, serve per scegliere.</p>
+
+<h3>11.9 Riepilogo: capitolo per capitolo</h3>
+<table><tr><th>Capitolo</th><th>Che cosa fa in Google Maps</th></tr>
+<tr><td>1 Grafi</td><td>strade come grafo orientato e pesato</td></tr>
+<tr><td>2 Eulero</td><td>gradi degli incroci, postino cinese, ponti</td></tr>
+<tr><td>3 Matrice</td><td>lista di adiacenza per reti rade</td></tr>
+<tr><td>4 Logica</td><td>filtri (pedaggi, autostrade), conteggio dei percorsi</td></tr>
+<tr><td>5 Python</td><td>Dijkstra con la coda a priorità</td></tr>
+<tr><td>6 Pandemie</td><td>chiusure e componenti; il traffico si propaga come un contagio</td></tr>
+<tr><td>7 Distanze</td><td>BFS, diametro: le strade non sono un mondo piccolo</td></tr>
+<tr><td>8 Dimostrazioni</td><td>crescita quadratica contro esponenziale; scorciatoie</td></tr></table>
+
+<h3>11.10 Metti alla prova</h3>
+<details><summary>1. Nella mappa di 11.4, che cosa cambia se la strada Piazza–Bar viene chiusa?</summary><p>Restano Casa–Bar–Ponte–Ufficio (9 minuti), Casa–Bar–Stazione–Ufficio (11) e Casa–Piazza–Ponte–Ufficio (11). Il più veloce diventa <b>Casa–Bar–Ponte–Ufficio, 9 minuti</b>.</p></details>
+<details><summary>2. Perché Dijkstra non funziona con tempi negativi?</summary><p>Quando l’algoritmo “chiude” un incrocio, assume che nessun altro percorso possa raggiungerlo più in fretta. Con un tratto negativo un percorso più lungo potrebbe diventare più breve. Le strade non hanno tempi negativi, quindi in Maps non è un problema.</p></details>
+<details><summary>3. In una griglia 100 × 100, quanti tratti servono da un angolo all’angolo opposto?</summary><p>99 verso destra e 99 verso l’alto: <b>198 tratti</b>, anche se gli incroci sono solo 10.000.</p></details>
+</section>
