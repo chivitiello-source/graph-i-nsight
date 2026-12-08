@@ -1,0 +1,22 @@
+(function(){
+const C='#2a9d8f',O='#e9a23b';
+const T=(x,y,t,a='')=>'<text x="'+x+'" y="'+y+'" '+a+'>'+t+'</text>';
+const Ld=[.96,.78,.66,.47,.33,.21,.145,.113,.09,.075,.065,.065];
+const Cd=[1,1,1,.995,.99,.975,.95,.89,.78,.55,.19,.01];
+const X=i=>45+i*300/11,Y=v=>170-v*155;
+let b='<rect x="82" y="15" width="188" height="155" fill="var(--b)" opacity=".5"/>';
+b+=T(176,95,'mondo piccolo','class="m b s"');
+[0,.5,1].forEach(v=>{b+='<line x1="45" y1="'+Y(v)+'" x2="345" y2="'+Y(v)+'" stroke="var(--b)"/>'+T(40,Y(v)+4,v,'text-anchor="end" class="s"');});
+['10⁻⁴','10⁻³','10⁻²','10⁻¹','10⁰'].forEach((t,i)=>b+=T(45+i*75,186,t,'class="m s"'));
+const pl=(d,c)=>'<polyline fill="none" stroke="'+c+'" stroke-width="2.5" points="'+d.map((v,i)=>X(i)+','+Y(v)).join(' ')+'"/>'+d.map((v,i)=>'<circle cx="'+X(i)+'" cy="'+Y(v)+'" r="3" fill="'+c+'"/>').join('');
+b+=pl(Cd,O)+pl(Ld,C);
+b+=T(195,200,'probabilità p di spostare un arco (scorciatoia)','class="m s"');
+b+='<circle cx="60" cy="214" r="4" fill="'+C+'"/>'+T(68,218,'distanza media L(p)/L(0)','class="s"');
+b+='<circle cx="210" cy="214" r="4" fill="'+O+'"/>'+T(218,218,'raggruppamento C(p)/C(0)','class="s"');
+const s=document.getElementById('reti');if(!s)return;
+const e=[...s.querySelectorAll('h2,h3,p')].find(x=>x.textContent.startsWith('Simulazione: 1.000'));
+if(!e)return;
+const f=document.createElement('figure');
+f.innerHTML='<svg viewBox="0 0 360 226" role="img">'+b+'</svg><figcaption>Fig. 9 – Con p ≈ 3,5% la distanza media passa da 50,5 a 5,7 (−89%), mentre il raggruppamento resta all’89% del valore iniziale. Curve ridisegnate in modo approssimativo.</figcaption>';
+e.after(f);
+})();
