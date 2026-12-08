@@ -1,6 +1,16 @@
 <section id="python" data-n="Python">
 <h2>5. Dalla matrice al codice: Python</h2>
-<p>Una matrice è una lista di liste: ogni riga è una lista di numeri. L’elemento in riga i e colonna j è <code>M[i][j]</code>. In Python si conta da 0: con 4 persone le righe vanno da 0 a 3.</p>
+<p>Finora abbiamo ragionato con carta e penna. Ora facciamo lavorare il computer: con poche righe di Python possiamo costruire un grafo, interrogarlo, misurare le distanze e perfino controllare i teoremi dei capitoli precedenti. Puoi provare i codici con un’app Python sul telefono o con un interprete online: metti tutto nello stesso file, nell’ordine in cui compare.</p>
+
+<h3>5.1 Gli ingredienti</h3>
+<ul><li><b>Lista</b>: un elenco tra parentesi quadre, per esempio <code>[0, 1, 1, 0]</code>. Una matrice è una lista di liste: ogni riga è una lista.</li>
+<li><b>Indice</b>: la posizione di un elemento. In Python si conta da 0, quindi con 4 persone gli indici vanno da 0 a 3 e <code>M[i][j]</code> è la cella di riga i e colonna j.</li>
+<li><b>Ciclo for</b>: ripete un’azione per ogni elemento, per esempio per ogni riga o per ogni vertice.</li>
+<li><b>Funzione</b>: un pezzo di codice con un nome, che riceve dei dati e restituisce un risultato (<code>def</code> … <code>return</code>).</li>
+<li><b>Dizionario</b>: una tabella “nome → valore” tra graffe, come <code>{"Anna": 0, "Bruno": 1}</code>. Ci servirà per la lista di adiacenza.</li></ul>
+
+<h3>5.2 La matrice e le tre funzioni di base</h3>
+<p>Il grafo di esempio ha quattro persone e tre amicizie: Anna–Bruno, Anna–Chiara, Bruno–Davide.</p>
 <pre>M = [[0, 1, 1, 0],   # riga 0: Anna
      [1, 0, 0, 1],   # riga 1: Bruno
      [1, 0, 0, 0],   # riga 2: Chiara
@@ -24,30 +34,143 @@ print(in_comune(0, 3))  # ['Bruno']</pre>
 <li><b>grado</b>: M[i] è l’intera riga e <code>sum</code> somma i suoi numeri.</li>
 <li><b>in_comune</b>: per ogni k (una possibile terza persona) la condizione <code>M[i][k] == 1 and M[j][k] == 1</code> è esattamente l’AND del capitolo 4; se è vera si aggiunge nomi[k] alla lista.</li>
 <li><b>Verifica a mano</b>: in_comune(0, 3) confronta le righe di Anna (0,1,1,0) e Davide (0,1,0,0): l’AND dà (0,1,0,0), cioè solo Bruno.</li></ul>
-<details><summary>Esercizio: scrivi amici_di(i)</summary>
-<p>Deve restituire i nomi degli amici di i. Soluzione:</p>
-<pre>return [nomi[k] for k in range(len(M)) if M[i][k] == 1]</pre></details>
-</section>
 
-<section id="distanze" data-n="Distanze">
-<h2>6. I sei gradi di separazione e il mondo piccolo</h2>
-<p>Nel 1967 lo psicologo Stanley Milgram fece spedire delle lettere affidandole solo a conoscenti che potessero avvicinarle a un destinatario sconosciuto: in media servirono circa <b>sei passaggi</b>. Non tutte le lettere arrivarono, quindi i risultati vanno letti con cautela, ma l’idea di un mondo “piccolo” è stata confermata da molti studi su grandi reti.</p>
-<p>Nei grafi la <b>distanza</b> è la lunghezza del cammino più corto; il <b>diametro</b> è la più grande tra tutte le distanze (in una catena A–B–C–D vale 3).</p>
-<h3>Come si calcola la distanza: visita in ampiezza (BFS)</h3>
-<ul><li><b>Livello 0</b>: tu. <b>Livello 1</b>: i tuoi amici (distanza 1). <b>Livello 2</b>: gli amici dei tuoi amici <b>non ancora incontrati</b> (distanza 2), e così via.</li>
-<li>Ci si ferma quando si trova la persona (la distanza è il numero del livello) o non ci sono più nuovi vertici (nessun cammino).</li>
-<li><b>Regola d’oro: non rivisitare</b> chi hai già incontrato, altrimenti si gira in tondo. La BFS trova il cammino più corto perché esplora tutto il livello k prima del livello k+1.</li></ul>
-<h3>Perché bastano pochi passaggi? La crescita esponenziale</h3>
-<p>Con 40 amici per persona:</p>
-<table><tr><th>Livello</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th></tr>
-<tr><td>Persone raggiunte</td><td>40</td><td>1.600</td><td>64.000</td><td>2,56 mln</td><td>102 mln</td><td>4,1 mld</td></tr></table>
-<p>A ogni passo il numero si <b>moltiplica</b> per 40 invece di sommare 40. Al sesto livello si raggiungono oltre 4 miliardi di persone; al settimo si supera la popolazione mondiale (circa 8 miliardi). Il calcolo è una stima ottimistica: molti amici dei tuoi amici sono anche amici tuoi, quindi parte delle persone è contata più volte e la crescita reale è più lenta. Resta valido il messaggio: bastano pochi “salti”, perché qualche scorciatoia ti porta dall’altra parte del mondo.</p>
-</section>
+<h3>5.3 Dalla matrice alla lista di adiacenza</h3>
+<p>Nel capitolo 3 abbiamo visto che per le reti rade conviene la lista dei vicini. In Python la lista è un dizionario: per ogni nome, l’elenco dei suoi amici. Scriviamo una funzione che la ricava dalla matrice.</p>
+<pre>def a_lista(M):
+    lista = {}
+    for i in range(len(M)):
+        lista[nomi[i]] = [nomi[j] for j in range(len(M)) if M[i][j] == 1]
+    return lista
 
-<section id="pandemie" data-n="Pandemie">
-<h2>7. Reti e pandemie</h2>
-<p>Un virus si diffonde seguendo gli archi di un grafo: ogni vertice contagiato può infettare i suoi vicini. I <b>super-diffusori</b> (vertici con grado altissimo) sono pericolosi: bastano pochi per raggiungere molte persone. Le misure di contenimento sono vere operazioni sul grafo.</p>
-<ul><li><b>Lockdown e distanziamento</b>: si tagliano archi, cioè si riducono i contatti.</li>
-<li><b>Isolamento e vaccinazione degli hub</b>: si rimuovono vertici importanti, spezzando la rete in <b>componenti connesse</b> che non comunicano più.</li></ul>
-<div class="box g"><b>Esempio</b><p>Due gruppi di persone sono collegati solo da un hub P. Finché P è attivo, il virus passa da un gruppo all’altro. Se P viene isolato, la rete si spezza in due componenti: il <i>focolaio</i> resta da una parte, il <i>gruppo salvo</i> dall’altra.</p></div>
+lista = a_lista(M)
+print(lista)
+# {'Anna': ['Bruno', 'Chiara'], 'Bruno': ['Anna', 'Davide'],
+#  'Chiara': ['Anna'], 'Davide': ['Bruno']}
+print(len(lista["Anna"]))   # 2: il grado è la lunghezza dell'elenco</pre>
+<p>Il ciclo <code>for i in range(len(M))</code> passa in rassegna le righe. Per ognuna, la scrittura tra quadre (una <i>list comprehension</i>) raccoglie i nomi delle colonne in cui c’è un 1. Nella lista il grado non è più una somma, ma la lunghezza dell’elenco dei vicini.</p>
+
+<h3>5.4 Contare gli archi: il lemma delle strette di mano in codice</h3>
+<pre>def gradi(M):
+    return [sum(riga) for riga in M]
+
+def numero_archi(M):
+    return sum(gradi(M)) // 2
+
+def n_dispari(M):
+    return sum(1 for riga in M if sum(riga) % 2 == 1)
+
+print(gradi(M))         # [2, 2, 1, 1]
+print(sum(gradi(M)))    # 6
+print(numero_archi(M))  # 3
+print(n_dispari(M))     # 2: Chiara e Davide</pre>
+<p>La somma dei gradi è 6, il doppio degli archi (3). L’operatore <code>//</code> è la divisione intera, mentre <code>%</code> dà il resto: un grado è dispari se diviso per 2 dà resto 1. Se per un grafo non orientato la somma dei gradi risulta dispari, sai che c’è un errore nella matrice (per esempio non è simmetrica). Il numero dei vertici dispari, invece, è sempre pari, come dice il lemma.</p>
+
+<h3>5.5 La visita in ampiezza (BFS)</h3>
+<p>Nel capitolo 6 abbiamo descritto la BFS a parole: livello 0, livello 1, livello 2… Per realizzarla serve una <b>coda</b>: chi entra per primo esce per primo. In Python si usa <code>deque</code>. Il dizionario <code>dist</code> fa due lavori insieme: memorizza le distanze e ricorda chi abbiamo già incontrato (la “regola d’oro”).</p>
+<pre>from collections import deque
+
+def distanze(M, partenza):
+    dist = {partenza: 0}
+    coda = deque([partenza])
+    while coda:
+        i = coda.popleft()          # esce il primo della coda
+        for j in range(len(M)):
+            if M[i][j] &gt; 0 and j not in dist:
+                dist[j] = dist[i] + 1
+                coda.append(j)      # entra in fondo alla coda
+    return dist
+
+for i, d in distanze(M, 2).items():
+    print(nomi[i], d)
+# Chiara 0
+# Anna 1
+# Bruno 2
+# Davide 3</pre>
+<p>Il controllo <code>M[i][j] &gt; 0</code> funziona anche con i ponti doppi, dove la cella vale 2. Ecco la coda passo per passo, partendo da Chiara:</p>
+<table><tr><th>Passo</th><th>Esce dalla coda</th><th>Entrano in coda</th><th>Distanze note</th></tr>
+<tr><td>1</td><td>Chiara</td><td>Anna</td><td>Chiara 0, Anna 1</td></tr>
+<tr><td>2</td><td>Anna</td><td>Bruno (Chiara già vista)</td><td>+ Bruno 2</td></tr>
+<tr><td>3</td><td>Bruno</td><td>Davide (Anna già vista)</td><td>+ Davide 3</td></tr>
+<tr><td>4</td><td>Davide</td><td>nessuno</td><td>coda vuota: fine</td></tr></table>
+<p>La distanza tra Chiara e Davide è 3 (Chiara–Anna–Bruno–Davide). Per la distanza tra due persone qualsiasi si scrive <code>distanze(M, i).get(j)</code>: se j non è raggiungibile il risultato è <code>None</code>.</p>
+
+<h3>5.6 Il grafo è connesso? Eulero in codice</h3>
+<p>Un grafo è connesso se la BFS da un vertice raggiunge tutti. Il teorema di Eulero (capitolo 2) richiede proprio due cose: connessione e numero di vertici dispari. Possiamo scriverlo quasi parola per parola.</p>
+<pre>def connesso(M):
+    return len(distanze(M, 0)) == len(M)
+
+def euleriano(M):
+    if not connesso(M):
+        return "non connesso: nessun percorso"
+    d = n_dispari(M)
+    if d == 0:
+        return "circuito euleriano"
+    if d == 2:
+        return "cammino euleriano"
+    return "nessun percorso euleriano"
+
+print(connesso(M))    # True
+print(euleriano(M))   # cammino euleriano: da Chiara a Davide</pre>
+<p>Proviamo con i ponti di Königsberg. Con i ponti doppi la matrice contiene un 2 (due archi paralleli) e il grado resta la somma della riga.</p>
+<pre>K = [[0, 2, 2, 1],   # A isola
+     [2, 0, 0, 1],   # B riva nord
+     [2, 0, 0, 1],   # C riva sud
+     [1, 1, 1, 0]]   # D zona est
+
+print(gradi(K))       # [5, 3, 3, 3]
+print(euleriano(K))   # nessun percorso euleriano</pre>
+<p>Il computer conferma Eulero: quattro vertici dispari, quindi la passeggiata è impossibile. Per semplicità la funzione considera connesso un grafo solo se non ha vertici isolati.</p>
+
+<h3>5.7 Moltiplicare la matrice: amici di amici</h3>
+<p>Nel capitolo 4 abbiamo visto che M × M conta i cammini di lunghezza 2. La regola “riga per colonna” in Python diventa una somma dentro due cicli.</p>
+<pre>def prodotto(A, B):
+    n = len(A)
+    return [[sum(A[i][k] * B[k][j] for k in range(n))
+             for j in range(n)] for i in range(n)]
+
+M2 = prodotto(M, M)
+for riga in M2:
+    print(riga)
+# [2, 0, 0, 1]
+# [0, 2, 1, 0]
+# [0, 1, 1, 0]
+# [1, 0, 0, 1]</pre>
+<p>La diagonale (2, 2, 1, 1) contiene i gradi, come dimostrato nel quiz del capitolo 4. La cella [0][3] vale 1: c’è un solo cammino di lunghezza 2 da Anna a Davide, quello che passa per Bruno.</p>
+<p>Ora costruiamo “Persone che potresti conoscere”. Per una persona i cerchiamo chi non è già amico (<code>M[i][j] == 0</code>) ma ha almeno un cammino di lunghezza 2 (<code>M2[i][j] &gt; 0</code>). Il numero è la quantità di amici in comune.</p>
+<pre>def suggerimenti(M, i):
+    M2 = prodotto(M, M)
+    return [(nomi[j], M2[i][j]) for j in range(len(M))
+            if j != i and M[i][j] == 0 and M2[i][j] &gt; 0]
+
+print(suggerimenti(M, 0))   # [('Davide', 1)]
+print(suggerimenti(M, 2))   # [('Bruno', 1)]</pre>
+<p>Ad Anna viene suggerito Davide (amico del suo amico Bruno); a Chiara viene suggerito Bruno (amico della sua unica amica Anna). È la stessa idea dei social network, in versione minuscola.</p>
+
+<h3>5.8 Gli errori più comuni</h3>
+<ul><li>Scrivere <code>=</code> al posto di <code>==</code> in un confronto.</li>
+<li>Dimenticare che gli indici partono da 0: l’ultima riga di una matrice 4×4 è la numero 3.</li>
+<li>Sbagliare il rientro: il codice dentro <code>def</code>, <code>for</code>, <code>if</code> deve essere spostato a destra, sempre della stessa misura.</li>
+<li>Scambiare <code>M[i][j]</code> con <code>M[j][i]</code>: nei grafi non orientati non cambia nulla, in quelli orientati sì (chi segue chi).</li>
+<li>Dimenticare i due punti alla fine di <code>def</code>, <code>for</code>, <code>if</code>, <code>while</code>.</li></ul>
+
+<h3>5.9 Metti alla prova</h3>
+<p>Prova a scrivere le funzioni da solo, poi tocca per vedere una soluzione.</p>
+<details><summary>1. isolati(M): i nomi di chi non ha amici</summary>
+<pre>def isolati(M):
+    return [nomi[i] for i in range(len(M)) if sum(M[i]) == 0]</pre></details>
+<details><summary>2. popolare(M): chi ha più amici</summary>
+<pre>def popolare(M):
+    return nomi[max(range(len(M)), key=lambda i: sum(M[i]))]
+
+print(popolare(M))   # Anna (a pari merito con Bruno, vince il primo)</pre></details>
+<details><summary>3. simmetrica(M): la matrice descrive un grafo non orientato?</summary>
+<pre>def simmetrica(M):
+    n = len(M)
+    return all(M[i][j] == M[j][i] for i in range(n) for j in range(n))</pre></details>
+<details><summary>4. diametro(M): la distanza massima tra due persone</summary>
+<pre>def diametro(M):
+    return max(max(distanze(M, i).values()) for i in range(len(M)))
+
+print(diametro(M))   # 3 (funziona se il grafo è connesso)</pre></details>
 </section>
