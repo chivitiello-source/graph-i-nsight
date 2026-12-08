@@ -74,7 +74,7 @@ const eu=w=>'<svg viewBox="0 0 100 110" width="'+w+'" height="'+Math.round(w*1.1
 (async()=>{
 const V=Date.now();
 try{
-const P=['a','b','c','d','e','f'];
+const P=['a','b','c','g','d','e','f','h'];
 const T=await Promise.all(P.map(p=>fetch('parte-'+p+'.html?v='+V).then(r=>{if(!r.ok)throw p;return r.text()})));
 document.querySelector('main').innerHTML=T.join('');
 }catch(e){document.querySelector('main').textContent='Errore: manca il file parte-'+e+'.html';return}
@@ -87,20 +87,22 @@ grafi:'Vertici, archi, tipi di grafo e vocabolario essenziale.',
 eulero:'I ponti di Königsberg e il teorema di Eulero.',
 matrice:'Dal disegno ai numeri: matrici e liste di adiacenza.',
 logica:'0 e 1 come vero e falso: amici in comune e M².',
-python:'Matrici e amicizie tradotte in codice.',
+python:'Dalla matrice al codice: liste, BFS, Eulero e suggerimenti.',
 distanze:'Sei gradi di separazione, BFS e crescita esponenziale.',
-pandemie:'Come un virus corre su un grafo e come fermarlo.',
+pandemie:'Contagi, hub, vaccinazioni e una simulazione in Python.',
 dimostrazione:'Che cosa si può dimostrare sul mondo piccolo.',
-esercizi:'Esercizi svolti e glossario.'};
+glossario:'Tutte le parole chiave in un posto solo.',
+esercizi:'Esercizi svolti per metterti alla prova.'};
 const G={
 grafi:'Qui nasce tutto: punti e linee. Parti da qui, il resto verrà da sé.',
 eulero:'Questa è la mia storia: i sette ponti di Königsberg. Capisci perché non si può?',
 matrice:'Ora trasformiamo i disegni in numeri, così anche un computer li capisce.',
 logica:'Con 0 e 1 e un po’ di logica scopriamo gli amici in comune.',
-python:'Un po’ di codice: la matrice diventa un programma.',
+python:'Un po’ di codice: la matrice diventa un programma che risponde alle domande.',
 distanze:'Sei gradi di separazione: vediamo perché il mondo è piccolo.',
-pandemie:'I grafi aiutano anche a fermare un virus: tutto sta nei collegamenti.',
+pandemie:'I grafi aiutano a fermare un virus: capiamo dove colpire e perché.',
 dimostrazione:'La parte più seria: che cosa si può dimostrare davvero e che cosa no.',
+glossario:'Un ripasso rapido: tutte le parole chiave in un posto solo.',
 esercizi:'Mettiti alla prova! Se hai fatto tutto il percorso, sei pronto.'};
 const home=document.createElement('div');home.id='home';
 home.innerHTML='<div class="hero"><h1>graph-i-nsight</h1><p>La matematica delle reti e dei contatti: dai ponti di Königsberg ai social network.</p></div>'
