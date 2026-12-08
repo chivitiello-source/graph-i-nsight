@@ -13,6 +13,7 @@ nav{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;position:sticky;top:0
 nav button,.nx button{flex:none;border:1px solid var(--b);background:var(--c);color:var(--t);padding:8px 14px;border-radius:20px;font:inherit;font-size:.9rem}
 nav button.on{background:var(--a);color:#fff;border-color:var(--a)}
 main{padding:0 16px 40px;max-width:760px;margin:auto}
+main>*:not(section):not(#home){display:none}
 section{display:none;background:var(--c);border:1px solid var(--b);border-radius:14px;padding:4px 16px 16px;margin-top:14px}
 section.on{display:block}
 h2{color:var(--p);border-bottom:2px solid var(--a);padding-bottom:6px}
@@ -76,9 +77,12 @@ const V=Date.now();
 try{
 const P=['a','b','c','g','d','e','f','h'];
 const T=await Promise.all(P.map(p=>fetch('parte-'+p+'.html?v='+V).then(r=>{if(!r.ok)throw p;return r.text()})));
-document.querySelector('main').innerHTML=T.join('');
+const all=T.map((t,i)=>P[i]==='d'&&!t.includes('</section>')?t+'</section>':t).join('');
+const ap=(all.match(/<section/g)||[]).length,ch=(all.match(/<\/section>/g)||[]).length;
+if(ap!==ch)err('sezioni non chiuse bene: controlla i file parte-');
+document.querySelector('main').innerHTML=all;
 }catch(e){document.querySelector('main').textContent='Errore: manca il file parte-'+e+'.html';return}
-for(const f of ['nav.js','disegni.js']){
+for(const f of ['nav.js','disegni.js','disegni2.js']){
   await new Promise(r=>{const s=document.createElement('script');s.src=f+'?v='+V;s.onload=r;s.onerror=()=>{err(f+' non trovato');r()};document.body.append(s)});
 }
 try{
@@ -91,6 +95,7 @@ python:'Dalla matrice al codice: liste, BFS, Eulero e suggerimenti.',
 distanze:'Sei gradi di separazione, BFS e crescita esponenziale.',
 pandemie:'Contagi, hub, vaccinazioni e una simulazione in Python.',
 dimostrazione:'Che cosa si può dimostrare sul mondo piccolo.',
+reti:'Reti casuali, ponti del mondo piccolo e che cosa è dimostrato.',
 glossario:'Tutte le parole chiave in un posto solo.',
 esercizi:'Esercizi svolti per metterti alla prova.'};
 const G={
@@ -102,6 +107,7 @@ python:'Un po’ di codice: la matrice diventa un programma che risponde alle do
 distanze:'Sei gradi di separazione: vediamo perché il mondo è piccolo.',
 pandemie:'I grafi aiutano a fermare un virus: capiamo dove colpire e perché.',
 dimostrazione:'La parte più seria: che cosa si può dimostrare davvero e che cosa no.',
+reti:'Mi ricorda di un film del 1963...',
 glossario:'Un ripasso rapido: tutte le parole chiave in un posto solo.',
 esercizi:'Mettiti alla prova! Se hai fatto tutto il percorso, sei pronto.'};
 const home=document.createElement('div');home.id='home';
@@ -134,8 +140,9 @@ go=function(i){
   gs.lastChild.textContent=G[S[i].id]||'';
 };
 S.forEach((x,i)=>{
+  const n=(x.querySelector('h2').textContent.match(/^\d+(\.\d+)?/)||[i+1])[0];
   const b=document.createElement('button');b.className='card';
-  b.innerHTML='<i>'+(i+1)+'</i><b>'+x.dataset.n+'</b><small>'+(D[x.id]||'')+'</small>';
+  b.innerHTML='<i>'+n+'</i><b>'+x.dataset.n+'</b><small>'+(D[x.id]||'')+'</small>';
   b.onclick=()=>go(i);g.append(b);
 });
 ys.onclick=()=>{
