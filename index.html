@@ -74,11 +74,11 @@ const eu=w=>'<svg viewBox="0 0 100 110" width="'+w+'" height="'+Math.round(w*1.1
 +'</svg>';
 (async()=>{
 const V=Date.now();
-const FIX=[['Nel capitolo 6 abbiamo descritto la BFS a parole','Nel capitolo 7 descriviamo la BFS a parole'],['È la stessa idea del capitolo 7 al contrario','È la stessa idea del capitolo 6 al contrario']];
+const FIX=[['Nel capitolo 6 abbiamo descritto la BFS a parole','Nel capitolo 8 descriviamo la BFS a parole'],['È la stessa idea del capitolo 7 al contrario','È la stessa idea del capitolo 6 al contrario']];
 try{
-const P=['a','b','c','g','i','d','e','f','h','j'];
+const P=['a','b','c','g','j','i','d','e','f','h'];
 const T=await Promise.all(P.map(p=>fetch('parte-'+p+'.html?v='+V).then(r=>{if(!r.ok)throw p;return r.text()})));
-let all=T.map((t,i)=>P[i]==='d'&&!t.includes('</section>')?t+'</section>':t).join('');
+let all=T.join('');
 FIX.forEach(([a,b])=>{all=all.replace(a,b)});
 const ap=(all.match(/<section/g)||[]).length,ch=(all.match(/<\/section>/g)||[]).length;
 if(ap!==ch)err('sezioni non chiuse bene: controlla i file parte-');
@@ -96,12 +96,11 @@ matrice:'Dal disegno ai numeri: matrici e liste di adiacenza.',
 logica:'0 e 1 come vero e falso: amici in comune e M².',
 python:'Dalla matrice al codice: liste, BFS, Eulero e suggerimenti.',
 pandemie:'Contagi, hub, vaccinazioni e una simulazione in Python.',
-distanze:'Sei gradi di separazione, BFS e crescita esponenziale.',
-dimostrazione:'Che cosa si può dimostrare sul mondo piccolo.',
+maps:'Strade, tempi e sensi unici: Dijkstra, traffico e tempi di arrivo.',
+distanze:'Sei gradi di separazione, BFS, crescita esponenziale e dimostrazioni.',
 reti:'Reti casuali, ponti del mondo piccolo e che cosa è dimostrato.',
 glossario:'Tutte le parole chiave in un posto solo.',
-esercizi:'Esercizi svolti per metterti alla prova.',
-maps:'Strade, tempi e sensi unici: Dijkstra, traffico e tempi di arrivo.'};
+esercizi:'Esercizi svolti per metterti alla prova.'};
 const G={
 grafi:'Qui nasce tutto: punti e linee. Parti da qui, il resto verrà da sé.',
 eulero:'Questa è la mia storia: i sette ponti di Königsberg. Capisci perché non si può?',
@@ -109,12 +108,11 @@ matrice:'Ora trasformiamo i disegni in numeri, così anche un computer li capisc
 logica:'Con 0 e 1 e un po’ di logica scopriamo gli amici in comune.',
 python:'Un po’ di codice: la matrice diventa un programma che risponde alle domande.',
 pandemie:'I grafi aiutano a fermare un virus: capiamo dove colpire e perché.',
-distanze:'Sei gradi di separazione: vediamo perché il mondo è piccolo.',
-dimostrazione:'La parte più seria: che cosa si può dimostrare davvero e che cosa no.',
+maps:'Io mi sono fermato a sette ponti: Google Maps ne gestisce milioni!',
+distanze:'Sei gradi di separazione: vediamo perché il mondo è piccolo, e poi lo dimostriamo.',
 reti:'Mi ricorda di un film del 1963...',
 glossario:'Un ripasso rapido: tutte le parole chiave in un posto solo.',
-esercizi:'Mettiti alla prova! Se hai fatto tutto il percorso, sei pronto.',
-maps:'Io mi sono fermato a sette ponti: Google Maps ne gestisce milioni!'};
+esercizi:'Mettiti alla prova! Se hai fatto tutto il percorso, sei pronto.'};
 const home=document.createElement('div');home.id='home';
 home.innerHTML='<div class="hero"><h1>graph-i-nsight</h1><p>La matematica delle reti e dei contatti: dai ponti di Königsberg ai social network.</p></div>'
 +'<div class="guide">'+eu(84)+'<div><div class="bubble"></div><div class="yn"><button class="y">Sì</button><button class="n">No</button></div></div></div>'
