@@ -8,6 +8,9 @@ const st=el('style','',`
 #ris button,#ris p{display:block;width:100%;margin:0;padding:8px 12px;text-align:left;background:none;border:0;border-bottom:1px solid var(--b);color:var(--t);font:14px system-ui}
 #ris b{color:var(--a);display:block}
 #bar{top:52px!important}
+.apri{display:block;width:100%;margin:18px 0;padding:12px;border-radius:22px;border:1px solid var(--a);background:var(--c);color:var(--t);font:inherit;font-weight:700}
+#pagina{position:fixed;inset:0;z-index:50;overflow:auto;background:var(--bg);padding:4px 16px 60px}
+#pagina>*{max-width:700px;margin-left:auto;margin-right:auto}
 .trovato{outline:3px solid var(--o);border-radius:6px}
 .quiz button,.lab button{display:block;margin:6px 0;padding:8px 14px;border-radius:18px;border:1px solid var(--b);background:var(--c);color:var(--t);font:inherit;text-align:left}
 .quiz button.ok{background:#2a7d6f}.quiz button.no{background:#8a2f39}
@@ -16,21 +19,22 @@ document.head.append(st);
 
 /* id: [in parole semplici, approfondimento, domanda, risposte (la prima è giusta), spiegazione] */
 const K={
-grafi:['Un grafo è una mappa di «chi è collegato con chi»: punti (vertici) e linee (archi).','Con n vertici, un grafo semplice ha al massimo n(n−1)/2 archi: ognuno può unirsi agli altri n−1, ma ogni arco va contato una volta sola. Il grafo con tutti gli archi si dice <b>completo</b>. Un grafo connesso senza cicli è un <b>albero</b> e ha esattamente n−1 archi.','Quanti archi ha al massimo un grafo semplice con 5 vertici?',['10','20','25'],'5·4/2 = 10.'],
-eulero:['Per passare una volta su ogni linea, da ogni punto intermedio devi poter entrare e uscire: le linee vanno a coppie.','Per trovare il percorso: con due vertici dispari parti da uno di essi. A ogni passo evita, se hai alternative, di percorrere un arco che spezzerebbe in due la parte ancora da visitare (metodo di Fleury).','Un grafo connesso ha gradi 2, 2, 3, 3. Che cosa esiste?',['Un cammino euleriano','Un circuito euleriano','Nessuno dei due'],'Ci sono esattamente due vertici dispari.'],
-matrice:['È una tabella «sì o no»: 1 se due vertici sono collegati, 0 se non lo sono.','In un grafo semplice non orientato la matrice è simmetrica con zeri in diagonale: bastano le celle sopra la diagonale per ricostruirlo tutto.','Che cosa si ottiene sommando una riga?',['Il grado del vertice','Il numero di tutti gli archi','La distanza'],'Ogni 1 della riga è un vicino.'],
-logica:['AND vuol dire «tutti e due», OR «almeno uno», NOT «il contrario».','In M², la cella [i][j] prova ogni possibile intermediario k e conta quelli per cui esistono sia i–k sia k–j. In M³ si contano i cammini di 3 passi, anche se ripassano sugli stessi archi.','Che cosa conta la cella [A][B] di M²?',['I cammini di lunghezza 2 da A a B','Gli amici di A','Gli archi tra A e B'],'Sono le strade con un solo vertice in mezzo.'],
-python:['Il computer non vede il disegno: legge liste di numeri e segue le tue istruzioni.','La BFS con lista di adiacenza guarda ogni vertice una volta e ogni arco al massimo due: il lavoro cresce come V + E. Con la matrice controlla invece V × V celle.','In Python, qual è l’indice della prima riga?',['0','1','−1'],'Gli indici partono da 0.'],
-pandemie:['Se ogni malato ne contagia in media più di uno, l’epidemia cresce; se meno di uno, tende a spegnersi.','Con R = 2 le generazioni sono circa 1, 2, 4, 8, 16: crescita esponenziale, finché restano persone suscettibili. Anche con R > 1 un focolaio può spegnersi per caso all’inizio.','Con p = 0,5 e k = 4, che cosa succede?',['R = 1,5: l’epidemia può crescere','R = 2: si ferma','R = 0,5: si spegne'],'R = p·(k−1) = 0,5·3.'],
-maps:['La strada con meno incroci non è sempre la più veloce: contano i minuti.','Dijkstra tiene per ogni incrocio il miglior tempo trovato. Sceglie il più vicino non ancora chiuso e prova a migliorare i suoi vicini, finché arriva a destinazione.','Che cosa rende minimo Dijkstra?',['La somma dei pesi','Il numero di archi','Il grado dei vertici'],'Nella mappa i pesi sono i tempi.'],
-distanze:['A ogni passaggio le persone raggiunte si moltiplicano: per questo bastano pochi passi.','Se ognuno porta c persone nuove, dopo k passi sono circa c<sup>k</sup>. Per raggiungerne N serve k ≈ log N / log c. È una stima: gli amici in comune rallentano la crescita.','Con 10 amici nuovi a testa, quante persone ci sono al livello 3?',['1.000','30','100'],'10·10·10 = 1.000.'],
-reti:['Poche scorciatoie tra gruppi lontani rendono piccolo un mondo grande.','Il raggruppamento (clustering) è la frazione di coppie di tuoi amici che si conoscono. Una scorciatoia lo cambia poco, ma avvicina interi gruppi.','Che cosa accorcia molto le distanze?',['Pochi archi lunghi','Togliere archi','Più amici nello stesso gruppo'],'Sono i ponti del mondo piccolo.']};
+grafi:['Un grafo è fatto di vertici (punti) e archi (collegamenti): conta solo chi è unito a chi, non la forma del disegno. Può essere non orientato (relazione reciproca), orientato (con frecce) o pesato (con numeri). Il grado è quanti archi toccano un vertice. Un cammino è una serie di archi, un ciclo torna al via, la distanza è il cammino più corto. Il grafo è connesso se puoi arrivare ovunque.','Con n vertici, un grafo semplice ha al massimo n(n−1)/2 archi: ognuno può unirsi agli altri n−1, ma ogni arco va contato una volta sola. Il grafo con tutti gli archi si dice <b>completo</b>. Un grafo connesso senza cicli è un <b>albero</b> e ha esattamente n−1 archi.','Quanti archi ha al massimo un grafo semplice con 5 vertici?',['10','20','25'],'5·4/2 = 10.'],
+eulero:['Königsberg aveva 4 zone e 7 ponti: si può attraversarli tutti una volta sola? Ogni passaggio intermedio usa due ponti, uno per entrare e uno per uscire. Perciò un grafo connesso ha un circuito euleriano se tutti i gradi sono pari, e un cammino aperto se i vertici dispari sono esattamente due. A Königsberg erano quattro: impossibile. La somma dei gradi è sempre il doppio degli archi.','Per trovare il percorso: con due vertici dispari parti da uno di essi. A ogni passo evita, se hai alternative, di percorrere un arco che spezzerebbe in due la parte ancora da visitare (metodo di Fleury).','Un grafo connesso ha gradi 2, 2, 3, 3. Che cosa esiste?',['Un cammino euleriano','Un circuito euleriano','Nessuno dei due'],'Ci sono esattamente due vertici dispari.'],
+matrice:['La matrice di adiacenza è una tabella con una riga e una colonna per vertice: 1 se c’è l’arco, 0 se non c’è. La somma di una riga è il grado. Se il grafo non è orientato la tabella è simmetrica. Nei grafi pesati si scrive il peso. Se gli archi sono pochi conviene la lista dei vicini.','In un grafo semplice non orientato la matrice è simmetrica con zeri in diagonale: bastano le celle sopra la diagonale per ricostruirlo tutto.','Che cosa si ottiene sommando una riga?',['Il grado del vertice','Il numero di tutti gli archi','La distanza'],'Ogni 1 della riga è un vicino.'],
+logica:['1 vuol dire vero, 0 falso. AND chiede entrambe le cose, OR almeno una, NOT inverte. L’AND tra due righe dà gli amici in comune. La matrice moltiplicata per sé stessa (M²) conta le strade di due passi: è la base dei suggerimenti di amicizia.','In M², la cella [i][j] prova ogni possibile intermediario k e conta quelli per cui esistono sia i–k sia k–j. In M³ si contano i cammini di 3 passi, anche se ripassano sugli stessi archi.','Che cosa conta la cella [A][B] di M²?',['I cammini di lunghezza 2 da A a B','Gli amici di A','Gli archi tra A e B'],'Sono le strade con un solo vertice in mezzo.'],
+python:['In Python la matrice è una lista di liste, con indici da 0. Con piccole funzioni si controlla un’amicizia, si calcola il grado, si trovano amici in comune. La BFS usa una coda per visitare il grafo a livelli e misurare le distanze; da lì si controllano connessione e percorsi di Eulero.','La BFS con lista di adiacenza guarda ogni vertice una volta e ogni arco al massimo due: il lavoro cresce come V + E. Con la matrice controlla invece V × V celle.','In Python, qual è l’indice della prima riga?',['0','1','−1'],'Gli indici partono da 0.'],
+pandemie:['Le persone sono vertici, i contatti archi. Ognuno è suscettibile, infetto o rimosso (SIR). R è il numero medio di nuovi contagi: sopra 1 l’epidemia può crescere, sotto 1 si spegne. Gli hub abbassano la soglia. Mascherine, isolamento e vaccini riducono il rischio di ogni arco o tolgono vertici e archi.','Con R = 2 le generazioni sono circa 1, 2, 4, 8, 16: crescita esponenziale, finché restano persone suscettibili. Anche con R > 1 un focolaio può spegnersi per caso all’inizio.','Con p = 0,5 e k = 4, che cosa succede?',['R = 1,5: l’epidemia può crescere','R = 2: si ferma','R = 0,5: si spegne'],'R = p·(k−1) = 0,5·3.'],
+maps:['Le strade sono un grafo orientato e pesato: incroci, tratti e minuti. La BFS trova il percorso con meno tratti, Dijkstra quello con la somma dei tempi più bassa. Pedaggi e chiusure tolgono archi, il traffico cambia i pesi.','Dijkstra tiene per ogni incrocio il miglior tempo trovato. Sceglie il più vicino non ancora chiuso e prova a migliorare i suoi vicini, finché arriva a destinazione.','Che cosa rende minimo Dijkstra?',['La somma dei pesi','Il numero di archi','Il grado dei vertici'],'Nella mappa i pesi sono i tempi.'],
+distanze:['La distanza è il numero minimo di passi tra due vertici; la BFS la trova esplorando un livello alla volta. Le persone raggiungibili si moltiplicano a ogni passo, quindi le distanze crescono poco anche in reti enormi: è il «mondo piccolo».','Se ognuno porta c persone nuove, dopo k passi sono circa c<sup>k</sup>. Per raggiungerne N serve k ≈ log N / log c. È una stima: gli amici in comune rallentano la crescita.','Con 10 amici nuovi a testa, quante persone ci sono al livello 3?',['1.000','30','100'],'10·10·10 = 1.000.'],
+reti:['In una rete casuale ogni coppia è collegata con una certa probabilità: con abbastanza contatti è quasi sempre connessa e le distanze sono corte. Le reti reali hanno gruppi compatti, ma poche scorciatoie bastano ad avvicinare tutti.','Il raggruppamento (clustering) è la frazione di coppie di tuoi amici che si conoscono. Una scorciatoia lo cambia poco, ma avvicina interi gruppi.','Che cosa accorcia molto le distanze?',['Pochi archi lunghi','Togliere archi','Più amici nello stesso gruppo'],'Sono i ponti del mondo piccolo.']};
 
 Object.keys(K).forEach(id=>{
 const s=document.getElementById(id);if(!s)return;
 const [semp,appr,dom,risp,sp]=K[id],h=s.querySelector('h2');
-h.after(el('div','box g','<p><b>In parole semplici:</b> '+semp+'</p>'));
-s.append(el('details','','<summary>Approfondisci la teoria</summary><p>'+appr+'</p>'));
+const det=el('button','apri','📖 Approfondisci la teoria →');
+det.onclick=()=>apri(s.querySelector('h2').textContent,(window.APPR||{})[id]||'<p>'+appr+'</p>');
+const povere=el('div','box g','<p><b>In parole povere:</b> '+semp+'</p>');
 const q=el('div','box quiz','<p><b>Prova tu:</b> '+dom+'</p>'),out=el('p');
 out.setAttribute('aria-live','polite');
 risp.map((r,i)=>[r,i]).sort(()=>Math.random()-.5).forEach(([r,i])=>{
@@ -38,9 +42,18 @@ const b=el('button','',r);
 b.onclick=()=>{q.querySelectorAll('button').forEach(x=>x.className='');b.className=i?'no':'ok';out.textContent=i?'Non ancora, riprova.':'Giusto! '+sp};
 q.append(b)});
 q.append(out);
-const nx=s.querySelector('.nx');s.append(q);if(nx)s.append(nx);
-if(nx)nx.before(s.querySelector(':scope>details:last-of-type'),q);
+const nx=s.querySelector(':scope>.nx');s.append(det,povere,q);if(nx)s.append(nx);
 });
+
+function apri(titolo,html){
+const p=el('div','','<button class="apri">← Torna al capitolo</button><h2></h2>'+html);
+p.id='pagina';p.querySelector('h2').textContent=titolo;
+document.body.append(p);document.body.style.overflow='hidden';
+history.pushState({a:1},'');
+p.querySelector('button').onclick=()=>history.back();
+addEventListener('popstate',()=>{p.remove();document.body.style.overflow=''},{once:true});
+}
+const sc=el('script');sc.src='approf1.js?v='+Date.now();document.body.append(sc);
 
 /* laboratorio: costruisci un grafo */
 const g=document.getElementById('grafi');
