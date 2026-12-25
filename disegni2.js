@@ -53,7 +53,7 @@ history.pushState({a:1},'');
 p.querySelector('button').onclick=()=>history.back();
 addEventListener('popstate',()=>{p.remove();document.body.style.overflow=''},{once:true});
 }
-const sc=el('script');sc.src='approf1.js?v='+Date.now();document.body.append(sc);
+['approf1.js','approf2.js'].forEach(f=>{const sc=el('script');sc.src=f+'?v='+Date.now();document.body.append(sc)});
 
 /* laboratorio: costruisci un grafo */
 const g=document.getElementById('grafi');
