@@ -61,7 +61,8 @@ disegna();
 document.addEventListener('click',e=>{if(e.target!==btn&&!pan.contains(e.target))apri(false)});
 })();
 
-/* Libri al posto di "Aspetto" nei capitoli: aprono il glossario */
+/* Libri al posto di "Aspetto" nei capitoli: aprono il glossario.
+   Nel glossario diventano "Torna al capitolo". */
 (function(){
 const st=document.createElement('style');
 st.textContent=`
@@ -69,15 +70,47 @@ body.ask #asp,body.ask #pan{display:none}
 #libri{display:none;position:fixed;top:7px;right:12px;z-index:30;width:40px;height:40px;padding:7px;border-radius:50%;border:1px solid var(--a);background:var(--c);color:var(--t)}
 #libri svg{display:block;width:100%;height:100%}
 body:has(section.on) #libri{display:block}
-body:has(section.on) #asp,body:has(section.on) #pan{display:none}`;
+body:has(section.on) #asp,body:has(section.on) #pan{display:none}
+body:has(#glossario.on) #libri{display:none}
+body.ritorno:has(#glossario.on) #libri{display:block;width:auto;padding:0 12px;border-radius:20px;font:600 13px system-ui;white-space:nowrap}
+body.ritorno #cerca input{width:calc(100% - 160px)!important}`;
 document.head.append(st);
-const b=document.createElement('button');
-b.id='libri';b.title='Glossario';b.setAttribute('aria-label','Apri il glossario');
-b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">'
+const icona='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">'
 +'<rect x="3" y="4" width="4.5" height="17" rx="1" stroke="var(--a)"/>'
 +'<rect x="8.5" y="7" width="4.5" height="14" rx="1" stroke="var(--o)"/>'
 +'<path d="M14.2 6.2l4.2-1.1 4 14.8-4.2 1.1z"/>'
 +'<path d="M3 8h4.5M8.5 11h4.5"/></svg>';
-b.onclick=()=>{const i=S.findIndex(s=>s.id==='glossario');if(i>=0)go(i)};
+const b=document.createElement('button');
+b.id='libri';
+let da=null; /* capitolo di partenza e punto di lettura */
+
+function mostra(){
+const torna=da!==null;
+document.body.classList.toggle('ritorno',torna);
+if(torna)b.textContent='← Torna al capitolo';else b.innerHTML=icona;
+b.setAttribute('aria-label',torna?'Torna al capitolo':'Apri il glossario');
+}
+mostra();
 document.body.append(b);
+
+b.onclick=()=>{
+if(da===null){
+const i=S.findIndex(s=>s.classList.contains('on')),g=S.findIndex(s=>s.id==='glossario');
+if(i<0||g<0)return;
+const punto={i,y:scrollY};
+go(g);
+da=punto;mostra();
+}else{
+const {i,y}=da;
+da=null;mostra();
+go(i);
+scrollTo(0,y);
+}
+};
+
+/* se esci dal glossario in un altro modo, tornano i libri */
+new MutationObserver(()=>{
+const on=document.querySelector('section.on');
+if(da!==null&&(!on||on.id!=='glossario')){da=null;mostra()}
+}).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});
 })();
