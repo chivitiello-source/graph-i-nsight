@@ -60,3 +60,24 @@ disegna();
 };
 document.addEventListener('click',e=>{if(e.target!==btn&&!pan.contains(e.target))apri(false)});
 })();
+
+/* Libri al posto di "Aspetto" nei capitoli: aprono il glossario */
+(function(){
+const st=document.createElement('style');
+st.textContent=`
+body.ask #asp,body.ask #pan{display:none}
+#libri{display:none;position:fixed;top:7px;right:12px;z-index:30;width:40px;height:40px;padding:7px;border-radius:50%;border:1px solid var(--a);background:var(--c);color:var(--t)}
+#libri svg{display:block;width:100%;height:100%}
+body:has(section.on) #libri{display:block}
+body:has(section.on) #asp,body:has(section.on) #pan{display:none}`;
+document.head.append(st);
+const b=document.createElement('button');
+b.id='libri';b.title='Glossario';b.setAttribute('aria-label','Apri il glossario');
+b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" aria-hidden="true">'
++'<rect x="3" y="4" width="4.5" height="17" rx="1" stroke="var(--a)"/>'
++'<rect x="8.5" y="7" width="4.5" height="14" rx="1" stroke="var(--o)"/>'
++'<path d="M14.2 6.2l4.2-1.1 4 14.8-4.2 1.1z"/>'
++'<path d="M3 8h4.5M8.5 11h4.5"/></svg>';
+b.onclick=()=>{const i=S.findIndex(s=>s.id==='glossario');if(i>=0)go(i)};
+document.body.append(b);
+})();
